@@ -1,0 +1,4184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dallas RidgeCraft Roofing — A Higher Standard of Roofing | DFW</title>
+  <meta name="description" content="Dallas RidgeCraft Roofing (demo brand) — premium residential roof replacement, repairs, standing seam metal roofing, inspections, and storm damage restoration across Dallas–Fort Worth, Texas." />
+  <meta property="og:title" content="Dallas RidgeCraft Roofing — A Higher Standard of Roofing" />
+  <meta property="og:description" content="Interactive 3D architectural walkthrough and luxury roofing contractor demo website for Dallas–Fort Worth homeowners." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --charcoal: #0b0f16;
+      --slate: #131924;
+      --slate-2: #1c2433;
+      --ivory: #f8f3eb;
+      --soft-white: #ffffff;
+      --muted: rgba(248, 243, 235, 0.8);
+      --muted-2: rgba(248, 243, 235, 0.62);
+      --line: rgba(248, 243, 235, 0.16);
+      --acc: #d99b5e;       /* rich warm champagne copper */
+      --acc-light: #f0c492;
+      --acc-ink: #14110d;
+      --ok: #2e8e5c;
+      --mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+    html {
+      background: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    body {
+      margin: 0;
+      background: var(--charcoal);
+      color: var(--ivory);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    em {
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+
+    .mono {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ── Focus visibility (a11y) ── */
+    :focus-visible {
+      outline: 2px solid var(--acc-light);
+      outline-offset: 2px;
+    }
+
+    /* ── Fixed WebGL canvas ── */
+    #gl {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+    }
+    #gl.ready { opacity: 1; }
+    #gl.dim { opacity: 0; pointer-events: none; }
+
+    /* WebGL fallback */
+    #gl-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: none;
+      background: #0e1116 url('assets/hero-estate.jpg') center/cover no-repeat;
+    }
+    #gl-fallback.show { display: block; }
+
+    /* Photorealistic Hero Cinema Layer (crossfades smoothly into 3D walkthrough on scroll) */
+    #hero-photo {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+      background: #0c1017;
+      opacity: 1;
+      will-change: opacity, transform;
+      transition: opacity .35s linear;
+    }
+    #hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 48%;
+      filter: contrast(1.06) saturate(1.14) brightness(1.02);
+      transform: scale(1.03);
+      will-change: transform;
+      animation: heroDrift 18s ease-in-out infinite alternate;
+    }
+    #hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(9,13,20,.82) 0%, rgba(9,13,20,.46) 42%, rgba(9,13,20,.08) 76%, rgba(9,13,20,.18) 100%),
+        linear-gradient(180deg, rgba(9,13,20,.44) 0%, transparent 24%, transparent 76%, rgba(9,13,20,.62) 100%);
+    }
+    @keyframes heroDrift {
+      from { transform: scale(1.02) translate3d(0, 0, 0); }
+      to   { transform: scale(1.08) translate3d(-1.2%, -0.8%, 0); }
+    }
+
+    /* ── Left gradient backdrop for 3D walkthrough copy ── */
+    #col {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: min(760px, 100vw);
+      z-index: 8;
+      pointer-events: none;
+      --bg: 12,16,23;
+      background-color: rgb(var(--bg));
+      mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.88) 42%, rgba(0,0,0,.44) 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.88) 42%, rgba(0,0,0,.44) 72%, transparent 100%);
+      opacity: 0;
+      transition: opacity .85s var(--ease), background-color 1.1s ease;
+    }
+    #col.on { opacity: 1; }
+
+    /* ── 3D Projected Hotspot Markers ── */
+    #marks {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+    }
+    .mk {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity .45s var(--ease);
+    }
+    .mk.on { opacity: 1; }
+    .mk b {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: block;
+      background: var(--c, var(--acc-light));
+      box-shadow: 0 0 0 5px rgba(248,243,235,.18), 0 4px 14px rgba(0,0,0,.45);
+    }
+    .mk b::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid var(--c, var(--acc-light));
+      animation: ring 2.4s ease-out infinite;
+    }
+    .mk span {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(14, 17, 22, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(246, 241, 232, 0.14);
+      font-size: 12.5px;
+      white-space: nowrap;
+      color: var(--ivory);
+    }
+    @keyframes ring {
+      0% { transform: scale(.8); opacity: .9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* ── Header ── */
+    header.site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 40;
+      transition: background .35s var(--ease), border-color .35s var(--ease), backdrop-filter .35s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    header.site-header.scrolled {
+      background: rgba(14, 17, 22, 0.82);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-bottom-color: var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(228,180,135,.48);
+      background: linear-gradient(145deg, rgba(201,143,95,.22), rgba(14,17,22,.65));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      font-weight: 600;
+      font-size: 16.5px;
+      letter-spacing: -0.03em;
+      color: var(--soft-white);
+    }
+    .brand-text .dot { color: var(--acc-light); }
+    .brand-sub {
+      display: none;
+    }
+    .header-clock {
+      color: rgba(246, 241, 232, 0.58);
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(0,0,0,.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    nav.header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    nav.header-nav a {
+      text-decoration: none;
+      font-size: 13px;
+      color: rgba(246, 241, 232, 0.78);
+      transition: color .2s ease;
+      white-space: nowrap;
+    }
+    nav.header-nav a:hover { color: var(--soft-white); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .cta-pill {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--ivory);
+      color: var(--acc-ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform .2s ease, background .2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .cta-pill:hover { transform: translateY(-1px); background: var(--soft-white); }
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(14,17,22,.6);
+      color: var(--ivory);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile nav drawer */
+    #mobile-menu {
+      position: fixed;
+      inset: 70px 0 0 0;
+      z-index: 39;
+      background: rgba(12, 15, 20, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 28px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    #mobile-menu.open { opacity: 1; pointer-events: auto; transform: none; }
+    #mobile-menu a {
+      text-decoration: none;
+      font-size: 24px;
+      font-family: var(--serif);
+      font-style: italic;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ivory);
+    }
+    #mobile-menu .mobile-meta {
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--muted-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ── 3D Walkthrough Fixed Sections ── */
+    .stage-sec {
+      position: fixed;
+      left: 56px;
+      top: 50%;
+      z-index: 10;
+      color: var(--ink, var(--ivory));
+      width: min(490px, calc(100vw - 112px));
+      opacity: 0;
+      transform: translateY(calc(-50% + 24px));
+      pointer-events: none;
+      transition: opacity .75s var(--ease), transform .85s var(--ease);
+    }
+    .stage-sec.hero { width: min(630px, calc(100vw - 112px)); }
+    .stage-sec.on {
+      opacity: 1;
+      transform: translateY(-50%);
+      pointer-events: auto;
+    }
+    .eb {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--c, var(--acc-light));
+    }
+    .stage-sec.hero h1 {
+      font-size: clamp(42px, 4.6vw, 72px);
+      line-height: 1.06;
+      letter-spacing: -0.028em;
+      font-weight: 700;
+      margin: 16px 0 18px;
+      color: var(--soft-white);
+    }
+    .stage-sec h2 {
+      font-size: clamp(34px, 3.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin: 14px 0 14px;
+      color: var(--soft-white);
+    }
+    .stage-sec h1 em, .stage-sec h2 em {
+      color: var(--c, var(--acc-light));
+    }
+    .lead {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--sub, var(--muted));
+      max-width: 440px;
+    }
+    .acts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .btn {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--c, var(--acc));
+      color: var(--acc-ink);
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn.ghost {
+      background: rgba(246,241,232,.07);
+      border: 1px solid rgba(246,241,232,.26);
+      color: var(--ivory);
+    }
+    .btn.ghost:hover { background: rgba(246,241,232,.14); }
+    .go {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sub, var(--muted));
+    }
+    .go i {
+      width: 1px;
+      height: 32px;
+      display: block;
+      background: linear-gradient(180deg, var(--c, var(--acc-light)), transparent);
+      animation: drop 1.8s var(--ease) infinite;
+    }
+    @keyframes drop {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .facts b {
+      display: block;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--ink, var(--ivory));
+    }
+    .facts span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--sub, var(--muted));
+      line-height: 1.35;
+    }
+    .stage-list {
+      margin-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .stage-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: 14px;
+      min-height: 46px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: padding .25s ease, background .25s ease;
+    }
+    .stage-item:hover, .stage-item.hot {
+      padding-left: 8px;
+      background: linear-gradient(90deg, rgba(246,241,232,.08), transparent);
+    }
+    .stage-item i {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-style: normal;
+      color: var(--c, var(--acc-light));
+    }
+    .stage-item b {
+      font-weight: 500;
+      font-size: 15.5px;
+      letter-spacing: -0.015em;
+      color: var(--ink, var(--ivory));
+      display: block;
+    }
+    .stage-item .desc {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--sub, var(--muted));
+    }
+    .stage-item small {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sub, var(--muted));
+      text-align: right;
+      white-space: nowrap;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .badges span {
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(246,241,232,.22);
+      font-size: 12.5px;
+      color: var(--ink, var(--ivory));
+      background: rgba(14,17,22,.35);
+    }
+    .badges span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--c, var(--acc-light));
+      margin-right: 8px;
+    }
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(228,180,135,.4);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--acc-light);
+    }
+
+    /* ── Floating Brief Form Panel (Room 4) ── */
+    .panel {
+      position: fixed;
+      right: 48px;
+      bottom: 92px;
+      width: 370px;
+      padding: 22px 20px 18px;
+      border-radius: 18px;
+      z-index: 12;
+      background: rgba(15, 19, 27, 0.78);
+      border: 1px solid rgba(246, 241, 232, 0.18);
+      backdrop-filter: blur(18px) saturate(1.25);
+      -webkit-backdrop-filter: blur(18px) saturate(1.25);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+    }
+    .panel.on { opacity: 1; transform: none; pointer-events: auto; }
+    .panel .panel-title { color: #dfc5a2; font-size: 10.5px; letter-spacing: .16em; }
+    .panel label {
+      display: block;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(246, 241, 232, 0.65);
+    }
+    .panel input[type="text"],
+    .panel input[type="tel"],
+    .panel input[type="email"],
+    .panel textarea {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(246,241,232,.24);
+      padding: 8px 0 9px;
+      font-size: 15px;
+      color: var(--soft-white);
+      outline: none;
+      resize: none;
+    }
+    .panel input:focus, .panel textarea:focus { border-bottom-color: var(--acc-light); }
+    .panel ::placeholder { color: rgba(246,241,232,.38); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(246,241,232,.24);
+      background: transparent;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .chip.on {
+      background: #dfc5a2;
+      color: var(--acc-ink);
+      border-color: #dfc5a2;
+    }
+    .submit-bar {
+      margin-top: 16px;
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--acc);
+      color: var(--acc-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .25s ease, filter .2s ease;
+    }
+    .submit-bar:hover { filter: brightness(1.06); }
+    .submit-bar.done { background: var(--ok); color: var(--soft-white); }
+    .panel-note {
+      margin: 10px 0 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--muted-2);
+    }
+
+    /* ── Bottom Dock & Right Progress Rail ── */
+    #dock {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 15px;
+      background: rgba(14, 17, 22, 0.76);
+      border: 1px solid rgba(246, 241, 232, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: opacity .45s var(--ease), transform .45s var(--ease);
+    }
+    #dock.hide { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(16px); }
+    #dock button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 0;
+      background: transparent;
+      color: rgba(246,241,232,.78);
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .3s var(--ease);
+    }
+    #dock button i {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-style: normal;
+      opacity: 0.7;
+    }
+    #dock button:hover { color: var(--soft-white); }
+    #dock button.on {
+      background: var(--c, var(--acc-light));
+      color: var(--acc-ink);
+      font-weight: 500;
+    }
+    #dock button.on i { opacity: 1; }
+
+    #rail {
+      position: fixed;
+      right: 26px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 20;
+      transition: opacity .4s ease;
+    }
+    #rail.hide { opacity: 0; pointer-events: none; }
+    .rail-bar {
+      width: 3px;
+      height: 28px;
+      border-radius: 3px;
+      background: rgba(246,241,232,.2);
+      overflow: hidden;
+    }
+    .rail-bar i {
+      display: block;
+      width: 100%;
+      height: 0%;
+      background: var(--c, var(--acc-light));
+      border-radius: 3px;
+    }
+
+    /* ── Scroll length track for 3D walkthrough ── */
+    #track {
+      height: 520vh;
+      position: relative;
+      pointer-events: none;
+    }
+
+    /* ── Editorial Full Website Sections (Warm Limestone + Midnight Charcoal Rhythm) ── */
+    #details {
+      position: relative;
+      z-index: 25;
+      background: #0e1116;
+      border-top: 1px solid var(--line);
+      padding-top: 0;
+    }
+    .container {
+      width: min(1280px, calc(100% - 64px));
+      margin: 0 auto;
+    }
+    .band {
+      padding: 108px 0;
+      border-top: 1px solid var(--line);
+    }
+    .band.alt { background: #121824; }
+    .band.light {
+      background: #f8f4ed;
+      color: #171512;
+      border-top: 0;
+    }
+    .band.light .mono { color: #a1622d; }
+    .band.light .band-head h2 { color: #171512; }
+    .band.light .band-head h2 em { color: #a1622d; }
+    .band.light .band-head p { color: rgba(23, 21, 18, 0.78); }
+    .band-head h2 {
+      font-size: clamp(34px, 3.8vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.026em;
+      font-weight: 700;
+      margin: 10px 0 0;
+    }
+    .trust-cell b {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 19px;
+      font-weight: 700;
+      color: #171512;
+      letter-spacing: -0.015em;
+    }
+    .svc-body h3 {
+      margin: 0;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 22px;
+      font-weight: 700;
+      color: #171512;
+      letter-spacing: -0.02em;
+    }
+    .project-meta-card h3 {
+      margin: 10px 0 8px;
+      font-size: 30px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+    .pillar h3 {
+      margin: 6px 0 8px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #171512;
+    }
+    .step-card h3 {
+      margin: 8px 0 8px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #171512;
+    }
+    .testi-quote {
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 500;
+      font-size: clamp(20px, 2.3vw, 29px);
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--soft-white);
+      margin: 14px 0 22px;
+      max-width: 780px;
+    }
+    .city-detail h3 {
+      margin: 8px 0 8px;
+      font-size: 24px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    #mobile-menu a {
+      text-decoration: none;
+      font-size: 22px;
+      font-family: var(--sans);
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ivory);
+    }
+    .band.light .notice-bar {
+      background: rgba(140, 92, 52, 0.08);
+      border-color: rgba(140, 92, 52, 0.3);
+      color: rgba(23, 21, 18, 0.76);
+    }
+    .band.light .notice-bar strong { color: #7a4d28; }
+    .band-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+    .band-head h2 {
+      font-size: clamp(38px, 4.2vw, 62px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      font-weight: 500;
+      margin: 12px 0 0;
+    }
+    .band-head h2 em { color: var(--acc-light); }
+    .band-head p {
+      margin: 0;
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Trust Ledger (open horizontal hairline rule — zero generic boxes) */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 28px;
+      padding: 36px 0 32px;
+      border-top: 1px solid rgba(23, 21, 18, 0.16);
+      border-bottom: 1px solid rgba(23, 21, 18, 0.16);
+      margin-bottom: 24px;
+    }
+    .trust-cell {
+      background: transparent;
+      padding: 0;
+    }
+    .trust-cell .mono { color: #8c5c34; font-size: 10px; }
+    .trust-cell b {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 24px;
+      font-weight: 400;
+      color: #171512;
+      letter-spacing: -0.01em;
+    }
+    .trust-cell span {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      color: rgba(23, 21, 18, 0.64);
+      line-height: 1.48;
+    }
+    .notice-bar {
+      padding: 12px 16px;
+      border-radius: 4px;
+      border: 1px dashed rgba(228,180,135,.38);
+      background: rgba(201,143,95,.07);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .notice-bar strong { color: var(--acc-light); font-weight: 500; }
+
+    /* Services Open Editorial Gallery (ZERO card boxes, ZERO numbers on photos) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 28px;
+      row-gap: 56px;
+    }
+    .svc-card {
+      grid-column: span 4;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+    }
+    .svc-card.wide { grid-column: span 6; }
+    .svc-visual {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 3px;
+      background: #1a1714;
+      overflow: hidden;
+    }
+    .svc-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+      transition: transform .85s var(--ease);
+    }
+    .svc-card:hover .svc-visual img { transform: scale(1.045); }
+    .svc-body {
+      padding: 20px 0 22px;
+      border-bottom: 1px solid rgba(23, 21, 18, 0.16);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      transition: border-color .3s ease;
+    }
+    .svc-card:hover .svc-body { border-bottom-color: #8c5c34; }
+    .svc-body h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 29px;
+      font-weight: 400;
+      color: #171512;
+      letter-spacing: -0.015em;
+    }
+    .svc-body p {
+      margin: 10px 0 18px;
+      color: rgba(23, 21, 18, 0.72);
+      font-size: 14.5px;
+      line-height: 1.58;
+      flex: 1;
+    }
+    .svc-link {
+      align-self: flex-start;
+      background: transparent;
+      border: 0;
+      padding: 0 0 3px;
+      border-bottom: 1px solid rgba(140, 92, 52, 0.45);
+      color: #7c4f2b;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .svc-link:hover { color: #171512; border-bottom-color: #171512; }
+    .band:not(.light) .svc-link {
+      color: var(--acc-light);
+      border-bottom-color: rgba(228, 180, 135, 0.42);
+    }
+    .band:not(.light) .svc-link:hover { color: var(--soft-white); border-bottom-color: var(--soft-white); }
+
+    /* Projects & Before/After Slider (Clean architectural underline tabs) */
+    .projects-tabs, .mat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--line);
+    }
+    .proj-tab {
+      height: auto;
+      padding: 0 0 14px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted-2);
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      margin-bottom: -1px;
+      transition: color .25s ease, border-color .25s ease;
+    }
+    .proj-tab:hover { color: var(--ivory); }
+    .proj-tab.on {
+      background: transparent;
+      color: var(--soft-white);
+      border-bottom-color: var(--acc-light);
+      font-weight: 500;
+    }
+    .project-showcase {
+      display: grid;
+      grid-template-columns: 1.45fr 0.55fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+    .ba-wrap {
+      position: relative;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #10141c;
+      aspect-ratio: 16 / 10;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-wrap.single-photo .ba-before-clip,
+    .ba-wrap.single-photo .ba-handle,
+    .ba-wrap.single-photo .ba-label,
+    .ba-wrap.single-photo .ba-range {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ba-before-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--ivory);
+      pointer-events: none;
+      box-shadow: 0 0 16px rgba(0,0,0,.6);
+    }
+    .ba-handle::after {
+      content: "‹ ›";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--ivory);
+      color: var(--acc-ink);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -1px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.45);
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+      z-index: 4;
+    }
+    .ba-label {
+      position: absolute;
+      top: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(14,17,22,.82);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .ba-label.before { left: 14px; }
+    .ba-label.after { right: 14px; color: var(--acc-light); }
+    .project-meta-card {
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-meta-card h3 {
+      margin: 10px 0 6px;
+      font-size: 36px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.04;
+    }
+    .project-meta-card .loc { color: var(--acc-light); }
+    .meta-rows {
+      margin: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .meta-row span { color: var(--muted-2); }
+    .meta-row b { font-weight: 500; text-align: right; }
+
+    /* Why Choose Us + Process (editorial open columns on warm limestone) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 36px;
+      row-gap: 40px;
+      margin-bottom: 72px;
+    }
+    .pillar {
+      padding: 22px 0 0;
+      border-radius: 0;
+      border: 0;
+      border-top: 1px solid rgba(23, 21, 18, 0.22);
+      background: transparent;
+    }
+    .pillar i {
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 10px;
+      color: #8c5c34;
+      letter-spacing: 0.14em;
+    }
+    .pillar h3 {
+      margin: 10px 0 8px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 26px;
+      font-weight: 400;
+      color: #171512;
+    }
+    .pillar p { margin: 0; font-size: 14.5px; line-height: 1.6; color: rgba(23, 21, 18, 0.72); }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      position: relative;
+    }
+    .step-card {
+      padding: 0;
+      border-radius: 0;
+      border: 0;
+      background: transparent;
+      position: relative;
+    }
+    .step-card::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: #8c5c34;
+      margin-bottom: 18px;
+    }
+    .step-card .mono { color: #8c5c34; font-size: 10px; }
+    .step-card h3 {
+      margin: 10px 0 8px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 25px;
+      font-weight: 400;
+      color: #171512;
+    }
+    .step-card p { margin: 0; font-size: 14.5px; line-height: 1.58; color: rgba(23, 21, 18, 0.72); }
+
+    /* Roofing Materials Guide */
+    .mat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .mat-panel {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--slate);
+      align-items: center;
+    }
+    .mat-swatch {
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #10141c;
+    }
+    .mat-swatch img,
+    .mat-swatch canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mat-info h3 { margin: 10px 0 12px; font-size: 30px; font-weight: 500; letter-spacing: -0.03em; }
+    .mat-info p { margin: 0 0 18px; color: var(--muted); line-height: 1.6; font-size: 15px; }
+    .mat-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .mat-spec small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acc-light);
+      margin-bottom: 5px;
+    }
+    .mat-spec span { font-size: 13.5px; color: var(--ivory); line-height: 1.45; }
+
+    /* Testimonials Carousel */
+    .testi-wrap {
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--slate);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+    .testi-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.24;
+      color: var(--soft-white);
+      margin: 14px 0 22px;
+      max-width: 780px;
+    }
+    .testi-author b { display: block; font-size: 16px; font-weight: 500; }
+    .testi-author span { font-size: 13px; color: var(--muted-2); }
+    .testi-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ivory);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: all .2s ease;
+    }
+    .icon-btn:hover { background: var(--ivory); color: var(--acc-ink); border-color: var(--ivory); }
+    .testi-dots { display: flex; gap: 6px; margin-top: 20px; }
+    .testi-dots button {
+      width: 24px;
+      height: 3px;
+      border: 0;
+      padding: 0;
+      border-radius: 3px;
+      background: rgba(246,241,232,.22);
+      cursor: pointer;
+      transition: background .2s ease, width .2s ease;
+    }
+    .testi-dots button.on { width: 38px; background: var(--acc-light); }
+
+    /* DFW Service Areas */
+    .areas-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .dfw-map {
+      background: var(--slate);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+    }
+    .dfw-map svg { width: 100%; height: auto; display: block; }
+    .map-node { cursor: pointer; }
+    .map-node circle.core { transition: r .2s ease, fill .2s ease; }
+    .map-node:hover circle.core, .map-node.on circle.core { fill: var(--acc-light); r: 8; }
+    .map-node text { transition: fill .2s ease; }
+    .map-node.on text { fill: var(--soft-white); font-weight: 600; }
+    .city-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+    .city-pill {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .city-pill.on {
+      background: var(--acc);
+      color: var(--acc-ink);
+      border-color: var(--acc);
+      font-weight: 500;
+    }
+    .city-detail {
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(22,27,36,.75);
+    }
+    .city-detail h3 { margin: 8px 0 8px; font-size: 26px; font-family: var(--serif); font-style: italic; font-weight: 400; }
+    .city-detail p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+
+    /* FAQ Accordion */
+    .faq-list { border-top: 1px solid var(--line); max-width: 920px; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--soft-white);
+      cursor: pointer;
+    }
+    .faq-q .plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--acc-light);
+      transition: transform .3s var(--ease);
+    }
+    .faq-item.open .faq-q .plus { transform: rotate(45deg); }
+    .faq-a {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .35s var(--ease);
+    }
+    .faq-item.open .faq-a { grid-template-rows: 1fr; }
+    .faq-a > div { overflow: hidden; }
+    .faq-a p {
+      margin: 0 0 22px;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Full Estimate Conversion Section */
+    .estimate-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .estimate-copy h2 {
+      font-size: clamp(38px, 4.4vw, 62px);
+      line-height: .98;
+      letter-spacing: -0.04em;
+      font-weight: 500;
+      margin: 14px 0 18px;
+    }
+    .estimate-copy h2 em { color: var(--acc-light); }
+    .estimate-copy p { color: var(--muted); line-height: 1.65; font-size: 16px; max-width: 420px; }
+    .contact-cards {
+      margin-top: 28px;
+      display: grid;
+      gap: 12px;
+    }
+    .contact-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--slate);
+    }
+    .contact-card .mono { color: var(--acc-light); font-size: 10px; }
+    .contact-card b { display: block; margin-top: 6px; font-weight: 500; font-size: 15px; }
+    .estimate-form {
+      background: var(--slate);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(14,17,22,.65);
+      color: var(--soft-white);
+      font-size: 15px;
+      outline: none;
+      transition: border-color .2s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--acc-light);
+    }
+    .field select option { background: #161b24; color: var(--ivory); }
+    .form-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+    .form-feedback.ok {
+      display: block;
+      background: rgba(46,132,88,.18);
+      border: 1px solid rgba(74,199,134,.45);
+      color: #c9f5dc;
+    }
+    .form-feedback.err {
+      display: block;
+      background: rgba(201,78,66,.16);
+      border: 1px solid rgba(235,112,99,.45);
+      color: #ffd3ce;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: #0a0d11;
+      border-top: 1px solid var(--line);
+      padding: 64px 0 36px;
+      position: relative;
+      z-index: 25;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-grid h4 {
+      margin: 0 0 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acc-light);
+    }
+    .footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    .footer-grid li a, .footer-grid li span {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      transition: color .2s ease;
+    }
+    .footer-grid li a:hover { color: var(--soft-white); }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--muted-2);
+    }
+
+    /* Scroll reveal inside #details */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ── Responsive <= 1080px ── */
+    @media (max-width: 1080px) {
+      header.site-header { padding: 0 22px; }
+      nav.header-nav { gap: 14px; }
+      .header-clock { display: none; }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .services-grid .svc-card, .services-grid .svc-card.wide { grid-column: span 6; }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── Responsive <= 900px (tracewood mobile adaptation) ── */
+    @media (max-width: 900px) {
+      header.site-header { height: 64px; padding: 0 16px; }
+      nav.header-nav { display: none; }
+      .menu-btn { display: inline-flex; }
+      .cta-pill { height: 34px; padding: 0 13px; font-size: 12.5px; }
+      #rail { display: none; }
+      #col {
+        width: 100vw;
+        top: auto;
+        bottom: 0;
+        height: 70vh;
+        mask-image: linear-gradient(0deg, #000 0%, rgba(0,0,0,.86) 56%, transparent 100%);
+        -webkit-mask-image: linear-gradient(0deg, #000 0%, rgba(0,0,0,.86) 56%, transparent 100%);
+      }
+      #col.full {
+        height: 100vh;
+        mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.62) 32%, rgba(0,0,0,.68) 62%, #000 100%);
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.62) 32%, rgba(0,0,0,.68) 62%, #000 100%);
+      }
+      .stage-sec, .stage-sec.hero {
+        left: 18px;
+        right: 18px;
+        width: auto;
+        top: auto;
+        bottom: 84px;
+        transform: translateY(20px);
+      }
+      .stage-sec.on, .stage-sec.hero.on { transform: none; }
+      .stage-sec.hero h1 { font-size: clamp(36px, 9.5vw, 52px); margin: 12px 0; }
+      .stage-sec h2 { font-size: clamp(32px, 8.2vw, 46px); margin: 10px 0; }
+      .lead { font-size: 14.5px; }
+      .stage-item .desc, .go, .facts span { display: none; }
+      .facts b { font-size: 26px; }
+      .facts { gap: 10px; margin-top: 16px; padding-top: 14px; }
+      #s4 { top: 78px; bottom: auto; }
+      #s4 .lead, #s4 .badges, #s4 .demo-tag { display: none; }
+      #brief {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        bottom: 76px;
+        padding: 16px 16px 14px;
+      }
+      .mk span { display: none; }
+      #dock button span { display: none; }
+      #dock button { padding: 0 14px; }
+      .project-showcase, .mat-panel, .areas-layout, .estimate-grid, .testi-wrap {
+        grid-template-columns: 1fr;
+      }
+      .testi-controls { flex-direction: row; justify-content: flex-start; }
+      .services-grid .svc-card, .services-grid .svc-card.wide { grid-column: span 12; }
+      .pillars-grid, .process-grid, .form-grid, .mat-specs, .trust-strip, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .band { padding: 68px 0; }
+      .container { width: calc(100% - 32px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="gl-fallback" aria-hidden="true"></div>
+  <div id="hero-photo" aria-hidden="true">
+    <img src="assets/hero-estate.jpg" alt="" fetchpriority="high" decoding="async" />
+  </div>
+  <div id="col" aria-hidden="true"></div>
+  <div id="marks" aria-hidden="true"></div>
+
+  <!-- Fixed Navigation Header -->
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" data-scroll-target="0" aria-label="Dallas RidgeCraft Roofing Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M1.5 9.2L8 3L14.5 9.2" stroke="#e4b487" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 13L8 8.8L12 13" stroke="#f6f1e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+        </svg>
+      </span>
+      <span class="brand-text">Dallas RidgeCraft<span class="dot">.</span></span>
+    </a>
+
+    <div class="header-clock mono" id="header-clock">Dallas, TX&nbsp;/&nbsp;--:--</div>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="#top" data-scroll-target="0">Home</a>
+      <a href="#services">Roofing Services</a>
+      <a href="#projects">Our Projects</a>
+      <a href="#why-us">About Us</a>
+      <a href="#areas">Service Areas</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#estimate">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="cta-pill" href="#estimate">Get an Estimate</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M3 5H15M3 9H15M3 13H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" aria-hidden="true">
+    <a href="#top" data-scroll-target="0">Home</a>
+    <a href="#services">Roofing Services</a>
+    <a href="#projects">Our Projects</a>
+    <a href="#why-us">About Us</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+    <a href="#estimate">Contact &amp; Estimate</a>
+    <div class="mobile-meta mono">
+      <span>Built Strong. Beautifully Crafted.</span>
+      <span>Dallas–Fort Worth Metroplex · Demo Site</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- 3D WALKTHROUGH FIXED CONTENT SECTIONS           -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- HERO (Street view showcasing the standing seam roof) -->
+  <section class="stage-sec hero on" id="hero" style="--c:#e4b487;--ink:#fcfaf6;--sub:rgba(246,241,232,.78)">
+    <div class="eb">Dallas–Fort Worth · Built Strong. Beautifully Crafted.</div>
+    <h1>A Higher Standard <em>of Roofing.</em></h1>
+    <p class="lead">Premium roofing solutions for Dallas–Fort Worth homeowners. Crafted with precision to protect your home and elevate its appearance.</p>
+    <div class="acts">
+      <a class="btn" href="#estimate">Get a Free Roof Estimate</a>
+      <a class="btn ghost" href="#projects">Explore Our Work</a>
+    </div>
+    <div class="acts" style="margin-top:22px">
+      <span class="go"><i></i>Scroll to inspect &amp; step inside</span>
+    </div>
+  </section>
+
+  <!-- ABOUT / CRAFT (Living Room) -->
+  <section class="stage-sec" id="s1" style="--c:#f0c492;--ink:#faf6f0;--sub:rgba(244,238,230,.85)">
+    <div class="eb">About Dallas RidgeCraft</div>
+    <h2>Crafted for <em>North Texas weather.</em></h2>
+    <p class="lead">From hail-season resilience to architectural curb appeal, every RidgeCraft roof is planned with disciplined flashing details, transparent estimates, and spotless property protection.</p>
+    <div class="facts">
+      <div><b>DFW</b><span>Local focus across 10+ cities</span></div>
+      <div><b>Clear</b><span>Predictable four-step process</span></div>
+      <div><b>Sample</b><span>Editable demo credentials</span></div>
+    </div>
+    <div class="demo-tag">Sample showcase brand — edit credentials before launch</div>
+  </section>
+
+  <!-- PROJECTS (Office — interactive hoverable desk prints) -->
+  <section class="stage-sec" id="s2" style="--c:#a8d5ba;--ink:#f2f8f4;--sub:rgba(232,244,236,.84)">
+    <div class="eb">Selected DFW Projects</div>
+    <h2>Recent work, <em>on the table.</em></h2>
+    <p class="lead">Hover a project to lift its blueprint on the drafting desk. Scroll past the home to compare before-and-after transformations.</p>
+    <div class="stage-list" id="work-list"></div>
+    <div class="demo-tag">Example projects until client photos are supplied</div>
+  </section>
+
+  <!-- MATERIALS & PROCESS (Materials Lab) -->
+  <section class="stage-sec" id="s3" style="--c:#f0c092;--ink:#faf4ee;--sub:rgba(246,236,226,.84)">
+    <div class="eb">Materials &amp; Process</div>
+    <h2>From inspection <em>to walkthrough.</em></h2>
+    <p class="lead">Architectural shingles, standing seam metal, and impact-rated systems — installed through a predictable four-step process.</p>
+    <div class="stage-list" id="proc-stage-list">
+      <div class="stage-item" onclick="document.querySelector('#process').scrollIntoView({behavior:'smooth'})"><div><b>Schedule Your Inspection</b><span class="desc">Photo-documented assessment of roof slopes, flashing, and attic venting.</span></div><small>Inspect</small></div>
+      <div class="stage-item" onclick="document.querySelector('#process').scrollIntoView({behavior:'smooth'})"><div><b>Receive Your Estimate</b><span class="desc">Line-item scope, material choices, and realistic timeline options.</span></div><small>Plan</small></div>
+      <div class="stage-item" onclick="document.querySelector('#process').scrollIntoView({behavior:'smooth'})"><div><b>Professional Installation</b><span class="desc">Protected landscaping, careful tear-off, and code-conscious detailing.</span></div><small>Build</small></div>
+      <div class="stage-item" onclick="document.querySelector('#process').scrollIntoView({behavior:'smooth'})"><div><b>Final Quality Walkthrough</b><span class="desc">Magnetic nail sweep, final inspection, and warranty handoff packet.</span></div><small>Finish</small></div>
+    </div>
+  </section>
+
+  <!-- ESTIMATE / CONTACT (Consultation Lounge) -->
+  <section class="stage-sec" id="s4" style="--c:#f0d2a8;--ink:#f8f3eb;--sub:rgba(240,234,226,.84)">
+    <div class="eb">Request an Estimate</div>
+    <h2>Ready for a <em>better roof?</em></h2>
+    <p class="lead">Share a few details about your home. This interactive sales demo simulates submission locally — no data leaves your browser.</p>
+    <div class="badges">
+      <span>Dallas–Fort Worth Metroplex</span>
+      <span>Residential Specialists</span>
+      <span>Demo Form Mode</span>
+    </div>
+    <div class="acts">
+      <a class="btn ghost" href="#services">View Full Services &amp; Specs ↓</a>
+    </div>
+  </section>
+
+  <!-- Floating Brief Form Panel inside Room 4 -->
+  <form class="panel" id="brief" autocomplete="off" novalidate>
+    <div class="mono panel-title">Quick Estimate Request (Demo)</div>
+    <label for="brief-name">Full name</label>
+    <input id="brief-name" type="text" placeholder="Jordan Miller" />
+    <label for="brief-zip">Dallas–Fort Worth ZIP</label>
+    <input id="brief-zip" type="text" inputmode="numeric" maxlength="10" placeholder="75225" />
+    <label>Service needed</label>
+    <div class="chips" id="brief-chips">
+      <button type="button" class="chip on">Roof Replacement</button>
+      <button type="button" class="chip">Roof Repair</button>
+      <button type="button" class="chip">Metal Roofing</button>
+      <button type="button" class="chip">Storm Damage</button>
+    </div>
+    <label for="brief-note">Project notes</label>
+    <textarea id="brief-note" rows="2" placeholder="Two-story home, checking hail wear and metal options."></textarea>
+    <button type="submit" class="submit-bar" id="brief-submit">
+      <span id="brief-submit-text">Preview Demo Submission</span>
+      <span id="brief-submit-arrow">→</span>
+    </button>
+    <p class="panel-note">Simulated demo only. No request is transmitted. Scroll down for the full estimate form &amp; site sections.</p>
+  </form>
+
+  <!-- Bottom Glassmorphic Dock (clean labels, zero 01/02/03/04 clutter) -->
+  <nav id="dock" aria-label="Walkthrough sections">
+    <button type="button" data-scroll-target="0.28" style="--c:#f0c492"><span>About</span></button>
+    <button type="button" data-scroll-target="0.50" style="--c:#a8d5ba"><span>Projects</span></button>
+    <button type="button" data-scroll-target="0.72" style="--c:#f0c092"><span>Materials</span></button>
+    <button type="button" data-scroll-target="0.93" style="--c:#f0d2a8"><span>Estimate</span></button>
+  </nav>
+
+  <!-- Right Progress Rail -->
+  <div id="rail" aria-hidden="true">
+    <div class="rail-bar" style="--c:#e4b487"><i></i></div>
+    <div class="rail-bar" style="--c:#b8d4be"><i></i></div>
+    <div class="rail-bar" style="--c:#e8b38f"><i></i></div>
+    <div class="rail-bar" style="--c:#dfc5a2"><i></i></div>
+  </div>
+
+  <!-- Scroll height driving the 3D walkthrough -->
+  <div id="track" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- FULL COMMERCIAL ROOFING WEBSITE SECTIONS        -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <main id="details">
+
+    <!-- TRUST SECTION (Warm Limestone Editorial Band — editable demo labels) -->
+    <section class="band light" style="padding:56px 0 28px" id="trust">
+      <div class="container">
+        <div class="trust-strip reveal">
+          <div class="trust-cell">
+            <div class="mono">Licensing &amp; Insurance</div>
+            <b>Insured Coverage</b>
+            <span>Swap with active Texas general liability &amp; policy numbers before launch.</span>
+          </div>
+          <div class="trust-cell">
+            <div class="mono">Manufacturer Status</div>
+            <b>Partner Credentials</b>
+            <span>Insert verified manufacturer certifications (e.g., GAF / Owens Corning) if held.</span>
+          </div>
+          <div class="trust-cell">
+            <div class="mono">Workmanship Coverage</div>
+            <b>Written Warranties</b>
+            <span>Link actual workmanship &amp; product warranty terms provided to homeowners.</span>
+          </div>
+          <div class="trust-cell">
+            <div class="mono">Local Focus</div>
+            <b>North Texas Homes</b>
+            <span>Update with verified founding year and completed DFW residential count.</span>
+          </div>
+          <div class="trust-cell">
+            <div class="mono">Client Feedback</div>
+            <b>Verified Reviews</b>
+            <span>Connect live Google Business or BBB review profile for authentic ratings.</span>
+          </div>
+        </div>
+        <div class="notice-bar">
+          <strong>Demonstration Brand:</strong> Dallas RidgeCraft Roofing is a fictional showcase created for North Texas roofing contractors. Replace sample labels, imagery, and testimonials with verified business records before live launch.
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOFING SERVICES (Open Editorial Gallery on Warm Limestone) -->
+    <section class="band light" style="padding-top:64px" id="services">
+      <div class="container">
+        <div class="band-head reveal">
+          <div>
+            <div class="mono">Roofing Services</div>
+            <h2>Precision work for every <em>roofline.</em></h2>
+          </div>
+          <p>Engineered for North Texas heat, wind, and hail — combining structural integrity with refined architectural presentation.</p>
+        </div>
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS + INTERACTIVE BEFORE/AFTER COMPARISON -->
+    <section class="band" id="projects">
+      <div class="container">
+        <div class="band-head reveal">
+          <div>
+            <div class="mono" style="color:var(--acc-light)">Featured Portfolio · Sample Examples</div>
+            <h2>Architectural roof <em>transformations.</em></h2>
+          </div>
+          <p>Drag the comparison handle to preview a stylized before-and-after architectural illustration. Swap canvas renders for real client photography in <code>SITE_CONFIG</code>.</p>
+        </div>
+
+        <div class="projects-tabs" id="projects-tabs" role="tablist" aria-label="Featured sample projects"></div>
+
+        <div class="project-showcase reveal">
+          <div class="ba-wrap" id="ba-wrap">
+            <img class="ba-layer" id="ba-after" src="assets/after-roof.jpg" alt="New luxury charcoal roof with matte bronze standing seam porch accent" decoding="async" />
+            <div class="ba-before-clip" id="ba-before-clip">
+              <img class="ba-layer" id="ba-before" src="assets/before-roof.jpg" alt="Aged weathered asphalt shingle roof before replacement" decoding="async" />
+            </div>
+            <div class="ba-handle" id="ba-handle"></div>
+            <span class="ba-label before">Before (Aged)</span>
+            <span class="ba-label after">After (RidgeCraft Demo)</span>
+            <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after roof view" />
+          </div>
+
+          <div class="project-meta-card" id="project-meta-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US & 4-STEP PROCESS (Warm Limestone Editorial Band) -->
+    <section class="band light" id="why-us">
+      <div class="container">
+        <div class="band-head reveal">
+          <div>
+            <div class="mono" style="color:var(--acc-light)">Why Choose Us</div>
+            <h2>Built on discipline, <em>not shortcuts.</em></h2>
+          </div>
+          <p>What discerning Dallas–Fort Worth homeowners look for when replacing one of the most important systems protecting their home.</p>
+        </div>
+        <div class="pillars-grid reveal">
+          <div class="pillar"><h3>Quality Craftsmanship</h3><p>Careful flashing transitions, aligned drip edges, clean ridge caps, and balanced attic ventilation tailored to each roofline.</p></div>
+          <div class="pillar"><h3>Transparent Estimates</h3><p>Clear line-item proposals outlining scope, materials, tear-off, decking allowances, and payment milestones before work starts.</p></div>
+          <div class="pillar"><h3>Material Expertise</h3><p>Side-by-side guidance on architectural shingles, standing seam metal, and Class 4 impact-resistant options suited for DFW.</p></div>
+          <div class="pillar"><h3>Property Protection</h3><p>Tarped landscaping, careful driveway staging, gutter guards during tear-off, and multi-pass magnetic nail sweeps after completion.</p></div>
+          <div class="pillar"><h3>Professional Installation</h3><p>Dedicated project oversight with documented progress photos so homeowners always know what happens underneath the shingles.</p></div>
+          <div class="pillar"><h3>Clear Communication</h3><p>One consistent point of contact from initial inspection through final walkthrough — zero guesswork or missed callbacks.</p></div>
+        </div>
+
+        <div id="process" style="padding-top:24px">
+          <div class="band-head reveal" style="margin-bottom:32px">
+            <div>
+              <div class="mono">Roofing Process</div>
+              <h2>Four clear steps, <em>start to finish.</em></h2>
+            </div>
+          </div>
+          <div class="process-grid reveal">
+            <div class="step-card"><h3>Schedule Your Inspection</h3><p>Book a convenient North Texas visit for a full roof, flashing, gutter, and ventilation assessment with clear photo notes.</p></div>
+            <div class="step-card"><h3>Receive Your Estimate</h3><p>Review material samples, color pairings, documented findings, and itemized options with zero high-pressure sales tactics.</p></div>
+            <div class="step-card"><h3>Professional Installation</h3><p>Your property is protected, old roofing removed, substrate inspected, and the new system installed to manufacturer specifications.</p></div>
+            <div class="step-card"><h3>Final Quality Walkthrough</h3><p>We review finished photos with you, verify spotless cleanup around beds and driveways, and deliver warranty documentation.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOFING MATERIALS GUIDE -->
+    <section class="band" id="materials">
+      <div class="container">
+        <div class="band-head reveal">
+          <div>
+            <div class="mono" style="color:var(--acc-light)">Roofing Materials Guide</div>
+            <h2>Choose the right <em>architectural profile.</em></h2>
+          </div>
+          <p>Compare common residential roofing systems for curb appeal, North Texas weather considerations, and ongoing upkeep.</p>
+        </div>
+        <div class="mat-tabs" id="mat-tabs" role="tablist" aria-label="Roofing materials"></div>
+        <div class="mat-panel reveal" id="mat-panel">
+          <div class="mat-swatch"><img id="mat-img" src="assets/svc-shingle.jpg" alt="Architectural roofing material closeup" loading="lazy" decoding="async" /></div>
+          <div class="mat-info" id="mat-info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS CAROUSEL (Clearly Labeled Samples) -->
+    <section class="band alt" id="testimonials">
+      <div class="container">
+        <div class="band-head reveal">
+          <div>
+            <div class="mono" style="color:var(--acc-light)">Sample Homeowner Reviews (Demo)</div>
+            <h2>What homeowners <em>expect to feel.</em></h2>
+          </div>
+          <p>Placeholder testimonials demonstrating carousel UX — replace with verified client reviews before going live.</p>
+        </div>
+        <div class="testi-wrap reveal">
+          <div>
+            <div class="mono" style="color:var(--acc-light)" id="testi-tag">Sample Review 01 / 04 · Demo Placeholder</div>
+            <blockquote class="testi-quote" id="testi-quote"></blockquote>
+            <div class="testi-author">
+              <b id="testi-author"></b>
+              <span id="testi-meta"></span>
+            </div>
+            <div class="testi-dots" id="testi-dots"></div>
+          </div>
+          <div class="testi-controls">
+            <button type="button" class="icon-btn" id="testi-prev" aria-label="Previous testimonial">←</button>
+            <button type="button" class="icon-btn" id="testi-next" aria-label="Next testimonial">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DALLAS–FORT WORTH SERVICE AREAS -->
+    <section class="band" id="areas">
+      <div class="container">
+        <div class="band-head reveal">
+          <div>
+            <div class="mono" style="color:var(--acc-light)">Service Areas · North Texas</div>
+            <h2>Proudly serving <em>Dallas–Fort Worth.</em></h2>
+          </div>
+          <p>Select a community on the schematic DFW map or pill bar to view local architectural and roofing considerations.</p>
+        </div>
+        <div class="areas-layout reveal">
+          <div class="dfw-map">
+            <svg viewBox="0 0 600 380" role="img" aria-label="Schematic map of Dallas–Fort Worth service areas">
+              <defs>
+                <radialGradient id="dfwGlow" cx="56%" cy="52%" r="48%">
+                  <stop offset="0%" stop-color="#c98f5f" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#c98f5f" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="600" height="380" rx="14" fill="#10151e"/>
+              <rect width="600" height="380" rx="14" fill="url(#dfwGlow)"/>
+              <!-- Subtle highway schematic lines -->
+              <g stroke="rgba(246,241,232,0.1)" stroke-width="1.5" fill="none">
+                <path d="M55 235 L205 225 L360 220 L545 215"/>
+                <path d="M360 35 L360 345"/>
+                <path d="M135 120 L290 190 L385 110 L460 55"/>
+                <path d="M220 225 Q300 295 360 270 Q445 245 470 155"/>
+                <circle cx="360" cy="215" r="88" stroke-dasharray="4 6"/>
+                <circle cx="360" cy="215" r="145" stroke-dasharray="3 8" opacity=".6"/>
+              </g>
+              <g id="dfw-nodes"></g>
+              <text x="20" y="360" fill="rgba(246,241,232,0.42)" font-family="Geist Mono, monospace" font-size="10" letter-spacing="1.4">SCHEMATIC DFW COVERAGE MAP · NOT TO SCALE</text>
+            </svg>
+          </div>
+          <div>
+            <div class="city-pills" id="city-pills"></div>
+            <div class="city-detail" id="city-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs ACCORDION -->
+    <section class="band alt" id="faqs">
+      <div class="container">
+        <div class="band-head reveal">
+          <div>
+            <div class="mono" style="color:var(--acc-light)">Frequently Asked Questions</div>
+            <h2>Clear answers for <em>homeowners.</em></h2>
+          </div>
+          <p>Straightforward guidance on timelines, storm wear, materials, warranties, and insurance-related repairs.</p>
+        </div>
+        <div class="faq-list reveal" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ESTIMATE REQUEST FORM -->
+    <section class="band" id="estimate">
+      <div class="container">
+        <div class="estimate-grid reveal">
+          <div class="estimate-copy">
+            <div class="mono" style="color:var(--acc-light)">Free Roof Estimate</div>
+            <h2>Ready for a <em>Better Roof?</em></h2>
+            <p>Request a complimentary roof inspection and itemized proposal for your Dallas–Fort Worth home. Built for transparent communication — no obligation or pressure.</p>
+            <div class="contact-cards">
+              <div class="contact-card"><div class="mono">Demo Phone Placeholder</div><b>(214) 555-0194 — Sample Only</b></div>
+              <div class="contact-card"><div class="mono">Demo Email Placeholder</div><b>estimates@dallasridgecraft-demo.example</b></div>
+              <div class="contact-card"><div class="mono">Primary Coverage</div><b>Dallas, Fort Worth, Plano, Frisco, McKinney &amp; nearby DFW cities</b></div>
+            </div>
+          </div>
+
+          <form class="estimate-form" id="estimate-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Full name *</label>
+                <input id="f-name" name="name" type="text" placeholder="Jordan Miller" required />
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone number *</label>
+                <input id="f-phone" name="phone" type="tel" placeholder="(214) 555-0123" required />
+              </div>
+              <div class="field">
+                <label for="f-email">Email address *</label>
+                <input id="f-email" name="email" type="email" placeholder="jordan@example.com" required />
+              </div>
+              <div class="field">
+                <label for="f-zip">ZIP code *</label>
+                <input id="f-zip" name="zip" type="text" inputmode="numeric" maxlength="10" placeholder="75225" required />
+              </div>
+              <div class="field full">
+                <label for="f-service">Service needed *</label>
+                <select id="f-service" name="service" required>
+                  <option value="Roof Replacement">Roof Replacement</option>
+                  <option value="Roof Repair">Roof Repair</option>
+                  <option value="Asphalt Shingle Roofing">Asphalt Shingle Roofing</option>
+                  <option value="Metal Roofing">Metal Roofing</option>
+                  <option value="Storm Damage Restoration">Storm Damage Restoration</option>
+                  <option value="Roof Inspection">Roof Inspection</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="f-desc">Project description</label>
+                <textarea id="f-desc" name="description" rows="4" placeholder="Share roof age, recent hail or leaks, preferred materials, or ideal inspection timing."></textarea>
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn" style="width:100%;justify-content:center;height:52px">Submit Demo Estimate Request →</button>
+              </div>
+            </div>
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            <p class="panel-note" style="margin-top:14px">
+              <strong>Demo Mode:</strong> No backend submission service is connected. Submitting validates your fields and displays a simulated confirmation only. Arrange professional legal/security review before connecting real lead capture.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top" data-scroll-target="0">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M1.5 9.2L8 3L14.5 9.2" stroke="#e4b487" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 13L8 8.8L12 13" stroke="#f6f1e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+              </svg>
+            </span>
+            <span class="brand-text">Dallas RidgeCraft<span class="dot">.</span></span>
+          </a>
+          <p style="margin:14px 0 0;max-width:300px;font-size:14px;line-height:1.6;color:var(--muted)">
+            Built Strong. Beautifully Crafted. A fictional luxury residential roofing demonstration site tailored for Dallas–Fort Worth contractors.
+          </p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#top" data-scroll-target="0">Home (3D Walkthrough)</a></li>
+            <li><a href="#services">Roofing Services</a></li>
+            <li><a href="#projects">Our Projects</a></li>
+            <li><a href="#why-us">About Us</a></li>
+            <li><a href="#materials">Materials Guide</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#estimate">Contact &amp; Estimate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Roofing Services</h4>
+          <ul>
+            <li><a href="#services">Roof Replacement</a></li>
+            <li><a href="#services">Roof Repair</a></li>
+            <li><a href="#services">Asphalt Shingle Roofing</a></li>
+            <li><a href="#services">Metal Roofing</a></li>
+            <li><a href="#services">Storm Damage Restoration</a></li>
+            <li><a href="#services">Roof Inspections</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>DFW Service Areas</h4>
+          <ul>
+            <li><a href="#areas">Dallas · Fort Worth</a></li>
+            <li><a href="#areas">Plano · Frisco · McKinney</a></li>
+            <li><a href="#areas">Allen · Richardson</a></li>
+            <li><a href="#areas">Arlington · Grapevine · Southlake</a></li>
+            <li style="margin-top:8px"><span>Privacy Policy [Placeholder]</span></li>
+            <li><span>[Sample Business Address, Dallas, TX]</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Dallas RidgeCraft Roofing (Fictional Demonstration Brand). All sample data is illustrative.</span>
+        <span>Built with Three.js procedural WebGL · Zero external images required.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════════════════ -->
+  <!-- APPLICATION SCRIPT (Config + Procedural 3D Walkthrough + UI)    -->
+  <!-- ════════════════════════════════════════════════════════════════ -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+    /* ─────────────────────────────────────────────
+     * 1. CENTRAL CUSTOMIZATION CONFIG
+     *    Swap values here to rebrand for a real contractor.
+     * ───────────────────────────────────────────── */
+    const SITE_CONFIG = {
+      brand: 'Dallas RidgeCraft Roofing',
+      timeZone: 'America/Chicago',
+      cityLabel: 'Dallas, TX',
+      demoMode: true, // Set false & wire formEndpoint after professional review
+      formEndpoint: null,
+      services: [
+        { id: 'replacement', wide: true, title: 'Roof Replacement', photo: 'assets/svc-replacement.jpg', pos: '50% 45%', desc: 'Complete tear-off and architectural rebuilds with ice-and-water protection, synthetic underlayment, balanced ridge venting, and crisp metal flashing.' },
+        { id: 'metal', wide: true, title: 'Metal Roofing', photo: 'assets/svc-metal.jpg', pos: '50% 50%', desc: 'Concealed-fastener standing seam systems in matte charcoal, bronze, or custom architectural finishes built for crisp lines and longevity.' },
+        { id: 'shingles', wide: false, title: 'Asphalt Shingle Roofing', photo: 'assets/svc-shingle.jpg', pos: '50% 45%', desc: 'Dimensional and Class 4 impact-resistant architectural shingles combining textured shadow lines with broad DFW color compatibility.' },
+        { id: 'repair', wide: false, title: 'Roof Repair', photo: 'assets/svc-repair.jpg', pos: '50% 48%', desc: 'Targeted leak diagnosis around chimneys, skylights, pipe boots, and valleys — addressing root moisture entry rather than temporary patches.' },
+        { id: 'storm', wide: false, title: 'Storm Damage Restoration', photo: 'assets/svc-storm.jpg', pos: '50% 45%', desc: 'Structured hail and wind inspections with photo documentation that helps homeowners understand conditions and coordinate with insurers.' },
+        { id: 'inspection', wide: false, title: 'Roof Inspections', photo: 'assets/svc-inspect.jpg', pos: '42% 40%', desc: 'Routine maintenance, pre-purchase evaluations, and post-storm checkups delivering plain-English findings and prioritized recommendations.' }
+      ],
+      projects: [
+        {
+          id: 'preston',
+          title: 'Preston Hollow Estate',
+          city: 'Dallas, TX',
+          meta: 'Hybrid · Sample',
+          paired: true,
+          material: 'Charcoal Shingle + Matte Bronze Metal Porch',
+          scope: 'Full tear-off, standing seam porch accent, copper chimney cap, dark gutter upgrade',
+          beforePhoto: 'assets/before-roof.jpg',
+          afterPhoto: 'assets/after-roof.jpg',
+          palette: { roof: '#2c2f36', trim: '#c98f5f', wall: '#e4ddd0', oldRoof: '#5e564e' },
+          notes: 'Matched before-and-after sample showing an aged algae-streaked roof transformed with deep charcoal architectural shingles and a matte bronze standing seam porch accent.'
+        },
+        {
+          id: 'willow',
+          title: 'Willow Bend Residence',
+          city: 'Plano, TX',
+          meta: 'Shingle · Sample',
+          paired: false,
+          material: 'Architectural Asphalt (Obsidian Charcoal)',
+          scope: 'Storm-wear replacement, decking inspection, new drip edge & pipe boots',
+          beforePhoto: 'assets/svc-shingle.jpg',
+          afterPhoto: 'assets/svc-shingle.jpg',
+          palette: { roof: '#343942', trim: '#b8946e', wall: '#dfd8cd', oldRoof: '#625c55' },
+          notes: 'Sample Plano residence highlighting crisp dimensional shingle uniformity against warm cream brick masonry.'
+        },
+        {
+          id: 'starwood',
+          title: 'Starwood Modern Gable',
+          city: 'Frisco, TX',
+          meta: 'Metal · Sample',
+          paired: false,
+          material: 'Standing Seam Metal (Matte Black)',
+          scope: 'Concealed-fastener low-slope panel system, cedar soffit overhangs, perimeter metal',
+          beforePhoto: 'assets/proj-frisco.jpg',
+          afterPhoto: 'assets/proj-frisco.jpg',
+          palette: { roof: '#1f232b', trim: '#d4a373', wall: '#ebe5da', oldRoof: '#57524d' },
+          notes: 'Contemporary Frisco showcase pairing crisp matte black standing seam panels with warm white stucco and natural wood soffits.'
+        },
+        {
+          id: 'adriatica',
+          title: 'Stonebridge Ridge',
+          city: 'McKinney, TX',
+          meta: 'Tudor · Sample',
+          paired: false,
+          material: 'Steep Slate-Gray Shingle + Curved Copper Awning',
+          scope: 'Steep-slope replacement, hand-formed copper bay awning, ridge ventilation',
+          beforePhoto: 'assets/proj-mckinney.jpg',
+          afterPhoto: 'assets/proj-mckinney.jpg',
+          palette: { roof: '#3b3733', trim: '#c98f5f', wall: '#e2dacb', oldRoof: '#645950' },
+          notes: 'McKinney Tudor-transitional sample combining dark slate-gray architectural shingles with a custom curved copper bay accent.'
+        },
+        {
+          id: 'southlake',
+          title: 'Timarron Manor',
+          city: 'Southlake, TX',
+          meta: 'Slate · Sample',
+          paired: false,
+          material: 'Designer Synthetic Slate + Copper Valley',
+          scope: 'Chiseled slate-look tile field, heavy copper valley lining, chimney cricket rebuild',
+          beforePhoto: 'assets/mat-slate.jpg',
+          afterPhoto: 'assets/mat-slate.jpg',
+          palette: { roof: '#272b34', trim: '#dfc5a2', wall: '#e8e2d7', oldRoof: '#5b5652' },
+          notes: 'Detail study showcasing layered chiseled slate edges paired with brushed bronze-copper flashing.'
+        }
+      ],
+      materials: [
+        {
+          id: 'asphalt',
+          name: 'Architectural Asphalt Shingles',
+          short: 'Asphalt Shingles',
+          photo: 'assets/svc-shingle.jpg',
+          tag: 'Most Popular · North Texas',
+          desc: 'Multi-layered laminated shingles engineered for strong visual depth, broad color choices, and practical value across traditional and transitional DFW homes.',
+          appearance: 'Textured dimensional shadow lines in charcoal, weathered wood, warm slate, and blended earth tones.',
+          benefits: 'Cost-effective installation, straightforward repairs, wide manufacturer color lines, optional Class 4 impact-rated models.',
+          maintenance: 'Periodic post-hail checkups, gutter clearing, and occasional inspection of sealant boots and flashing.',
+          applications: 'Full residential replacements, steep or moderate slopes, HOA-aligned neighborhoods.'
+        },
+        {
+          id: 'metal',
+          name: 'Standing Seam Metal Roofing',
+          short: 'Metal Roofing',
+          photo: 'assets/svc-metal.jpg',
+          tag: 'Architectural · Long-Life Profile',
+          desc: 'Clean vertical interlocking panels with concealed fasteners deliver unmistakable architectural character and strong shedding of water and debris.',
+          appearance: 'Crisp continuous vertical ribs in matte black, charcoal, dark bronze, or muted pewter finishes.',
+          benefits: 'Concealed fasteners minimize exposed penetration points; reflects solar heat when paired with cool-roof coatings.',
+          maintenance: 'Low routine upkeep; check panel seams, fasteners at trim transitions, and valley debris periodically.',
+          applications: 'Modern Texas estates, full replacements, or accent roofs over porches, dormers, and bay windows.'
+        },
+        {
+          id: 'class4',
+          name: 'Class 4 Impact-Resistant Systems',
+          short: 'Impact-Resistant',
+          photo: 'assets/after-roof.jpg',
+          tag: 'DFW Storm Focus',
+          desc: 'Polymer-modified shingles or stone-coated steel profiles tested to UL 2218 Class 4 impact standards for heightened resilience during hail-prone seasons.',
+          appearance: 'Available in architectural shingle profiles or sculpted shake/slate-inspired finishes.',
+          benefits: 'Designed for improved impact resistance; some insurers offer policy considerations (verify with your carrier).',
+          maintenance: 'Inspect after severe hail events; maintain flashing, valleys, and attic ventilation just like standard roofs.',
+          applications: 'Homeowners in high-hail corridors across Collin, Denton, Dallas, and Tarrant counties.'
+        },
+        {
+          id: 'slate',
+          name: 'Synthetic Slate & Designer Profiles',
+          short: 'Designer / Slate',
+          photo: 'assets/mat-slate.jpg',
+          tag: 'Luxury Architectural',
+          desc: 'Engineered composite slate and cedar-inspired tiles replicate natural stone or timber textures without the extreme structural load of natural quarry stone.',
+          appearance: 'Chiseled slate edges, subtle tonal variation, and tailored ridge detailing for estate architecture.',
+          benefits: 'Dramatic curb appeal, lightweight engineering compared with natural stone, consistent manufacturing tolerances.',
+          maintenance: 'Annual visual checkup from the ground or roof edges, especially around custom metal valleys and chimneys.',
+          applications: 'Custom luxury builds, historic-inspired estates, and statement architectural remodels.'
+        }
+      ],
+      testimonials: [
+        {
+          quote: '“The photo walkthrough made every decision simple. We knew what underlayment and flashing were going on before the crew ever arrived, and the yard looked spotless afterward.”',
+          author: 'Sample Client — M. Henderson',
+          meta: 'Illustrative demo review · Plano, TX · Replace with verified customer quote'
+        },
+        {
+          quote: '“Swapping our dated front porch roof to matte bronze standing seam completely transformed the house. Clear schedule, polite crew, and zero surprises on the invoice.”',
+          author: 'Sample Client — R. Alvarez',
+          meta: 'Illustrative demo review · Dallas, TX · Replace with verified customer quote'
+        },
+        {
+          quote: '“After spring hail rolled through, they documented every slope honestly — including what still looked healthy. That transparency made choosing them effortless.”',
+          author: 'Sample Client — K. Patel',
+          meta: 'Illustrative demo review · Frisco, TX · Replace with verified customer quote'
+        },
+        {
+          quote: '“From initial drone and roof inspection to the final magnet sweep, communication stayed crisp and consistent. Easily the smoothest home project we have scheduled.”',
+          author: 'Sample Client — D. Foster',
+          meta: 'Illustrative demo review · Southlake, TX · Replace with verified customer quote'
+        }
+      ],
+      cities: [
+        { name: 'Dallas', x: 360, y: 215, note: 'Serving Preston Hollow, Lakewood, Highland Park edges, and East Dallas with tailored shingle and standing seam metal replacements designed for classic and modern facades.' },
+        { name: 'Fort Worth', x: 145, y: 228, note: 'Supporting Tarrant County homes from Westover Hills to TCU and Mira Vista with wind-conscious ridge detailing, storm inspections, and clean property protection.' },
+        { name: 'Plano', x: 376, y: 126, note: 'Frequent hail-season inspections, Class 4 impact-resistant shingle upgrades, and HOA-compatible color selections throughout West and Legacy Plano.' },
+        { name: 'Frisco', x: 325, y: 84, note: 'Steep-slope replacements and modern gable standing seam accents across fast-growing Frisco neighborhoods.' },
+        { name: 'McKinney', x: 405, y: 58, note: 'Balanced ventilation upgrades and mixed-material metal porch accents tailored for Collin County weather.' },
+        { name: 'Allen', x: 416, y: 108, note: 'Comprehensive tear-off, decking inspection, and flashing rebuilds for established Allen subdivisions.' },
+        { name: 'Arlington', x: 245, y: 235, note: 'Targeted leak repair, pipe-boot maintenance, and full architectural shingle systems across central DFW.' },
+        { name: 'Grapevine', x: 274, y: 162, note: 'Storm assessments, roof tune-ups, and replacement proposals designed for tree-lined Grapevine homes.' },
+        { name: 'Southlake', x: 238, y: 148, note: 'Estate roof replacements featuring complex valley crickets, matte bronze metal accents, and designer slate-inspired profiles.' },
+        { name: 'Richardson', x: 392, y: 168, note: 'Mid-century and contemporary residential roofing with crisp fascia lines, clean soffit integration, and clear photo reporting.' }
+      ],
+      faqs: [
+        { q: 'How long does a typical residential roof replacement take?', a: 'Most standard Dallas–Fort Worth shingle replacements are completed in one to two working days once materials arrive, weather permitting. Complex rooflines, steep pitches, or custom standing seam metal installations typically take longer and are mapped out clearly in your written estimate.' },
+        { q: 'What are common signs my roof needs repair or replacement?', a: 'Watch for missing or curled shingles, excessive granules collecting in gutters, dark streaks, rusted or lifted flashing around chimneys and vents, interior ceiling stains, or visible sagging along roof edges. A documented inspection helps distinguish isolated repairs from end-of-life wear.' },
+        { q: 'How does North Texas hail damage show up?', a: 'Hail often leaves dark bruised dimples, knocked-off protective granules on shingles, dented soft metal vents, chipped gutters, or creased ridges. Because hail damage is not always visible from the driveway, a safe roof inspection with clear photos provides reliable clarity.' },
+        { q: 'Should I choose architectural shingles or standing seam metal?', a: 'Architectural asphalt shingles deliver strong value, wide HOA-friendly color palettes, and straightforward repairs. Standing seam metal offers crisp architectural lines, concealed fasteners, and long service life at a higher upfront investment. Many homeowners also pair shingle main roofs with standing seam porch accents.' },
+        { q: 'What is included in a free roof estimate?', a: 'A typical estimate includes visual slope and flashing inspection photos, recommended material options, itemized scope (tear-off, underlayment, flashing, ridge vents, cleanup), estimated timeline, and clear notes on potential decking replacements if hidden wood wear is uncovered during tear-off.' },
+        { q: 'How do roofing warranties work?', a: 'Warranties usually have two parts: manufacturer coverage on the roofing material itself and contractor workmanship coverage on installation details. Exact durations and eligibility depend on the selected product line and verified contractor credentials — always request the written terms before signing.' },
+        { q: 'How do insurance-related storm repairs work?', a: 'When storm damage is suspected, a contractor can provide photo documentation of observed wear and meet to discuss the technical scope. Policy coverage, deductibles, and claim approvals are always determined directly by your insurance carrier and adjuster.' }
+      ]
+    };
+
+    /* ─────────────────────────────────────────────
+     * 2. SEEDED PRNG & HELPERS
+     * ───────────────────────────────────────────── */
+    function mulberry32(a) {
+      return () => {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    const rnd = mulberry32(11);
+    const R = (a, b) => a + (b - a) * rnd();
+    const pick = arr => arr[Math.floor(rnd() * arr.length)];
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const smoothstep = (a, b, x) => {
+      const t = clamp((x - a) / (b - a), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+
+    /* ─────────────────────────────────────────────
+     * 3. HEADER CLOCK (Dallas, TX — America/Chicago)
+     * ───────────────────────────────────────────── */
+    const clockEl = document.getElementById('header-clock');
+    function updateClock() {
+      try {
+        const t = new Intl.DateTimeFormat('en-US', {
+          timeZone: SITE_CONFIG.timeZone,
+          hour: '2-digit', minute: '2-digit', hour12: true
+        }).format(new Date());
+        clockEl.innerHTML = `${SITE_CONFIG.cityLabel}&nbsp;/&nbsp;${t}`;
+      } catch {
+        clockEl.innerHTML = `${SITE_CONFIG.cityLabel}&nbsp;/&nbsp;Central`;
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ─────────────────────────────────────────────
+     * 4. FONT WAIT (capped at 2.5s before canvas textures)
+     * ───────────────────────────────────────────── */
+    async function waitFonts() {
+      if (!document.fonts || !document.fonts.load) return;
+      const loads = [
+        document.fonts.load('italic 40px "Instrument Serif"'),
+        document.fonts.load('500 40px "Geist"'),
+        document.fonts.load('400 12px "Geist Mono"')
+      ];
+      await Promise.race([
+        Promise.allSettled(loads),
+        new Promise(res => setTimeout(res, 2500))
+      ]);
+    }
+
+    /* ─────────────────────────────────────────────
+     * 5. PROCEDURAL ARCHITECTURAL 2D RENDERERS
+     *    (For Service Cards, Before/After Projects, Materials)
+     * ───────────────────────────────────────────── */
+    function drawRoofIllustration(canvas, opts = {}) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = opts.width || 640;
+      const h = opts.height || 400;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const aged = !!opts.aged;
+      const roofCol = aged ? (opts.oldRoof || '#5c554e') : (opts.roof || '#242933');
+      const trimCol = aged ? '#8b8378' : (opts.trim || '#c98f5f');
+      const wallCol = aged ? '#c4bdb2' : (opts.wall || '#e4ddd0');
+      const mode = opts.mode || 'gable';
+
+      // Sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      if (aged) {
+        sky.addColorStop(0, '#1e2229');
+        sky.addColorStop(0.6, '#39404b');
+        sky.addColorStop(1, '#262b32');
+      } else {
+        sky.addColorStop(0, '#0c111a');
+        sky.addColorStop(0.55, '#1d293b');
+        sky.addColorStop(1, '#313742');
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle atmospheric glow
+      const glow = ctx.createRadialGradient(w * 0.72, h * 0.24, 10, w * 0.72, h * 0.24, w * 0.45);
+      glow.addColorStop(0, aged ? 'rgba(180,175,165,0.1)' : 'rgba(228,180,135,0.22)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle stars on non-aged
+      if (!aged) {
+        for (let i = 0; i < 40; i++) {
+          const sx = (i * 173.7) % w;
+          const sy = (i * 97.3) % (h * 0.45);
+          ctx.fillStyle = `rgba(255,248,235,${0.25 + (i % 5) * 0.12})`;
+          ctx.fillRect(sx, sy, 1.4, 1.4);
+        }
+      }
+
+      // Ground
+      ctx.fillStyle = aged ? '#1a1e1c' : '#141d19';
+      ctx.fillRect(0, h * 0.78, w, h * 0.22);
+
+      // Main house body (architectural elevation)
+      const hx = w * 0.14, hw = w * 0.72, hy = h * 0.49, hh = h * 0.29;
+      ctx.fillStyle = wallCol;
+      ctx.fillRect(hx, hy, hw, hh);
+      // Slight shadow under eaves
+      const eaveSh = ctx.createLinearGradient(0, hy, 0, hy + 28);
+      eaveSh.addColorStop(0, 'rgba(12,15,20,0.45)');
+      eaveSh.addColorStop(1, 'rgba(12,15,20,0)');
+      ctx.fillStyle = eaveSh;
+      ctx.fillRect(hx, hy, hw, 28);
+
+      // Architectural windows
+      const winCount = mode === 'standing-seam' ? 4 : 3;
+      const winGap = hw / (winCount + 1);
+      for (let i = 1; i <= winCount; i++) {
+        const wx = hx + winGap * i - 24;
+        const wy = hy + 26;
+        ctx.fillStyle = '#1b1f26';
+        ctx.fillRect(wx - 4, wy - 4, 56, 62);
+        const wg = ctx.createLinearGradient(wx, wy, wx, wy + 54);
+        wg.addColorStop(0, aged ? '#3e444e' : '#f2c892');
+        wg.addColorStop(1, aged ? '#282d35' : '#9c683e');
+        ctx.fillStyle = wg;
+        ctx.fillRect(wx, wy, 48, 54);
+        ctx.fillStyle = '#1b1f26';
+        ctx.fillRect(wx + 22.5, wy, 3, 54);
+        ctx.fillRect(wx, wy + 25, 48, 3);
+      }
+
+      // Main roof polygon
+      const rx1 = hx - 32, rx2 = hx + hw + 32, ryBase = hy + 4, ryPeak = h * 0.19;
+      ctx.beginPath();
+      ctx.moveTo(rx1, ryBase);
+      ctx.lineTo(w * 0.5, ryPeak);
+      ctx.lineTo(rx2, ryBase);
+      ctx.closePath();
+      const rg = ctx.createLinearGradient(0, ryPeak, 0, ryBase);
+      rg.addColorStop(0, roofCol);
+      rg.addColorStop(1, aged ? '#433d38' : '#161920');
+      ctx.fillStyle = rg;
+      ctx.fill();
+
+      // Clip to roof for detail lines
+      ctx.save();
+      ctx.clip();
+      if (mode === 'standing-seam' || mode === 'metal') {
+        ctx.strokeStyle = aged ? 'rgba(200,190,175,0.2)' : 'rgba(228,180,135,0.38)';
+        ctx.lineWidth = 2;
+        for (let x = rx1; x <= rx2; x += 22) {
+          ctx.beginPath();
+          ctx.moveTo(x, ryBase);
+          ctx.lineTo(w * 0.5 + (x - w * 0.5) * 0.08, ryPeak);
+          ctx.stroke();
+        }
+      } else {
+        // Horizontal architectural shingle courses
+        for (let y = ryPeak; y < ryBase; y += 11) {
+          ctx.strokeStyle = aged ? 'rgba(18,16,14,0.45)' : 'rgba(246,241,232,0.09)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(rx1, y);
+          ctx.lineTo(rx2, y);
+          ctx.stroke();
+          for (let x = rx1 + ((y * 3) % 28); x < rx2; x += 30) {
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, y + 11);
+            ctx.stroke();
+          }
+        }
+      }
+      // If aged, show realistic hail wear/missing patches & discoloration
+      if (aged) {
+        ctx.fillStyle = 'rgba(42,36,32,0.48)';
+        for (let i = 0; i < 36; i++) {
+          const px = rx1 + 40 + (i * 89) % (rx2 - rx1 - 80);
+          const py = ryPeak + 24 + (i * 47) % (ryBase - ryPeak - 36);
+          ctx.beginPath();
+          ctx.arc(px, py, 3 + (i % 5), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(180,165,145,0.22)';
+        ctx.fillRect(w * 0.34, ryPeak + 55, 42, 16);
+        ctx.fillRect(w * 0.58, ryPeak + 88, 36, 13);
+      }
+      // If inspection mode, subtle laser measurement lines
+      if (mode === 'inspect') {
+        ctx.strokeStyle = 'rgba(228,180,135,0.75)';
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(rx1 + 30, ryBase - 6);
+        ctx.lineTo(w * 0.5, ryPeak + 8);
+        ctx.lineTo(rx2 - 30, ryBase - 6);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+
+      // Secondary side gable
+      ctx.beginPath();
+      ctx.moveTo(hx + 20, ryBase + 6);
+      ctx.lineTo(hx + 125, h * 0.31);
+      ctx.lineTo(hx + 230, ryBase + 6);
+      ctx.closePath();
+      ctx.fillStyle = roofCol;
+      ctx.fill();
+      ctx.strokeStyle = trimCol;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Copper / bronze fascia & ridge highlight
+      ctx.strokeStyle = trimCol;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(rx1, ryBase);
+      ctx.lineTo(w * 0.5, ryPeak);
+      ctx.lineTo(rx2, ryBase);
+      ctx.stroke();
+
+      // Chimney
+      ctx.fillStyle = aged ? '#5d4a41' : '#7b4a36';
+      ctx.fillRect(w * 0.66, h * 0.16, 36, 62);
+      ctx.fillStyle = trimCol;
+      ctx.fillRect(w * 0.66 - 4, h * 0.16 - 5, 44, 7);
+
+      // Soffit architectural uplight cones on new roof
+      if (!aged) {
+        [hx + hw * 0.25, hx + hw * 0.5, hx + hw * 0.75].forEach(lx => {
+          const lg = ctx.createRadialGradient(lx, ryBase + 4, 2, lx, ryBase + 4, 58);
+          lg.addColorStop(0, 'rgba(255,220,165,0.42)');
+          lg.addColorStop(1, 'rgba(255,220,165,0)');
+          ctx.fillStyle = lg;
+          ctx.fillRect(lx - 60, ryBase, 120, 90);
+        });
+      }
+
+      // Repair / storm callout rings
+      if (mode === 'repair' || mode === 'storm') {
+        ctx.strokeStyle = '#e4b487';
+        ctx.lineWidth = 2;
+        [[w * 0.48, h * 0.34, 22], [w * 0.68, h * 0.24, 18]].forEach(([cx, cy, r]) => {
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fillStyle = '#e4b487'; ctx.fill();
+        });
+      }
+
+      // Fine architectural caption stamp
+      ctx.fillStyle = 'rgba(246,241,232,0.52)';
+      ctx.font = '400 10px "Geist Mono", monospace';
+      ctx.fillText(aged ? 'STYLIZED PRE-REPLACEMENT ILLUSTRATION' : 'ARCHITECTURAL RENDER · DEMO SAMPLE', 16, h - 14);
+    }
+
+    function drawMaterialSwatch(canvas, id) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = 520, h = 390;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      ctx.fillStyle = '#181c24';
+      ctx.fillRect(0, 0, w, h);
+
+      if (id === 'metal') {
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, '#22262e'); g.addColorStop(0.5, '#343a44'); g.addColorStop(1, '#1d2128');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        for (let x = 28; x < w; x += 64) {
+          ctx.fillStyle = '#14171d'; ctx.fillRect(x - 4, 0, 12, h);
+          ctx.fillStyle = '#c98f5f'; ctx.fillRect(x, 0, 3, h);
+          ctx.fillStyle = 'rgba(255,255,255,0.09)'; ctx.fillRect(x + 3, 0, 5, h);
+        }
+      } else if (id === 'slate') {
+        const cols = ['#2f3540', '#383f4c', '#292e37', '#434955'];
+        for (let row = 0; row < 12; row++) {
+          const y = row * 36;
+          const off = (row % 2) * 32;
+          for (let x = -32; x < w + 40; x += 64) {
+            ctx.fillStyle = cols[(row * 3 + Math.floor((x + 64) / 64)) % cols.length];
+            ctx.fillRect(x + off, y, 62, 34);
+            ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x + off, y, 62, 34);
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            ctx.fillRect(x + off + 1, y + 31, 60, 2);
+          }
+        }
+      } else {
+        // Architectural asphalt / Class 4 shingles
+        const cols = id === 'class4'
+          ? ['#232730', '#2d333d', '#1d2128', '#383d46']
+          : ['#3b3632', '#4a433d', '#2e2a27', '#554c45'];
+        for (let row = 0; row < 13; row++) {
+          const y = row * 32;
+          const off = (row * 29) % 52;
+          for (let x = -60; x < w + 60; x += 78) {
+            const c = cols[(row * 5 + Math.abs(Math.floor(x / 78))) % cols.length];
+            ctx.fillStyle = c;
+            ctx.fillRect(x + off, y, 76, 30);
+            // Layered shadow edge
+            ctx.fillStyle = 'rgba(0,0,0,0.42)';
+            ctx.fillRect(x + off, y + 26, 76, 4);
+            if (id === 'class4') {
+              ctx.fillStyle = 'rgba(228,180,135,0.08)';
+              ctx.fillRect(x + off, y + 2, 76, 2);
+            }
+          }
+        }
+        // Granule texture
+        for (let i = 0; i < 6500; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.22)' : 'rgba(246,241,232,0.08)';
+          ctx.fillRect((i * 97.1) % w, (i * 53.7) % h, 1.5, 1.5);
+        }
+      }
+
+      // Vignette + copper edge label
+      const vg = ctx.createRadialGradient(w / 2, h / 2, w * 0.2, w / 2, h / 2, w * 0.72);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(10,13,18,0.55)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    /* ─────────────────────────────────────────────
+     * 6. POPULATE COMMERCIAL UI & INTERACTIONS
+     * ───────────────────────────────────────────── */
+    // Work list (both 3D hover list + link to portfolio)
+    const workListEl = document.getElementById('work-list');
+    SITE_CONFIG.projects.forEach((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'stage-item';
+      row.dataset.i = String(i);
+      row.innerHTML = `<div><b>${p.title}</b></div><small>${p.city}</small>`;
+      row.addEventListener('click', () => {
+        selectProject(i);
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+      });
+      workListEl.appendChild(row);
+    });
+
+    // Services bento grid (real photorealistic sample photography)
+    const servicesGrid = document.getElementById('services-grid');
+    SITE_CONFIG.services.forEach(s => {
+      const card = document.createElement('article');
+      card.className = `svc-card reveal${s.wide ? ' wide' : ''}`;
+      card.innerHTML = `
+        <div class="svc-visual">
+          <img src="${s.photo}" alt="${s.title} — Dallas RidgeCraft sample photograph" style="object-position:${s.pos || '50% 50%'}" loading="lazy" decoding="async" />
+        </div>
+        <div class="svc-body">
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+          <button type="button" class="svc-link" data-prefill-service="${s.title}">Request estimate →</button>
+        </div>
+      `;
+      servicesGrid.appendChild(card);
+      card.querySelector('button').addEventListener('click', () => {
+        const sel = document.getElementById('f-service');
+        for (const opt of sel.options) {
+          if (opt.value.toLowerCase().includes(s.title.toLowerCase().split(' ')[0])) {
+            sel.value = opt.value;
+            break;
+          }
+        }
+        document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Projects tabs + Before/After comparison slider (real paired photos)
+    let activeProjectIdx = 0;
+    const projTabsEl = document.getElementById('projects-tabs');
+    const projMetaEl = document.getElementById('project-meta-card');
+    const baBeforeImg = document.getElementById('ba-before');
+    const baAfterImg = document.getElementById('ba-after');
+    const baClip = document.getElementById('ba-before-clip');
+    const baHandle = document.getElementById('ba-handle');
+    const baRange = document.getElementById('ba-range');
+
+    function setBASplit(val) {
+      const pct = clamp(Number(val), 4, 96);
+      baClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      baHandle.style.left = `${pct}%`;
+    }
+    baRange.addEventListener('input', e => setBASplit(e.target.value));
+    setBASplit(50);
+
+    function selectProject(idx) {
+      activeProjectIdx = idx;
+      const p = SITE_CONFIG.projects[idx];
+      [...projTabsEl.children].forEach((b, i) => {
+        b.classList.toggle('on', i === idx);
+        b.setAttribute('aria-selected', String(i === idx));
+      });
+      baBeforeImg.src = p.beforePhoto;
+      baAfterImg.src = p.afterPhoto;
+      baBeforeImg.alt = `${p.title} before roof replacement (sample aged roof)`;
+      baAfterImg.alt = `${p.title} after — ${p.material}`;
+      document.getElementById('ba-wrap').classList.toggle('single-photo', !p.paired);
+      baRange.value = 50;
+      setBASplit(50);
+      projMetaEl.innerHTML = `
+        <div>
+          <div class="mono loc">${p.city} · Sample Example</div>
+          <h3>${p.title}</h3>
+          <div class="meta-rows">
+            <div class="meta-row"><span>Material</span><b>${p.material}</b></div>
+            <div class="meta-row"><span>Scope</span><b>${p.scope}</b></div>
+            <div class="meta-row"><span>View</span><b>${p.paired ? 'Interactive Before / After' : 'Finished Showcase Photo'}</b></div>
+          </div>
+          <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">${p.notes}</p>
+        </div>
+        <button type="button" class="btn" style="margin-top:24px;justify-content:center" id="proj-cta">Ask About This Style →</button>
+      `;
+      projMetaEl.querySelector('#proj-cta').addEventListener('click', () => {
+        document.getElementById('f-desc').value = `Interested in a look similar to the ${p.title} (${p.material}) sample.`;
+        document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+    SITE_CONFIG.projects.forEach((p, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.className = 'proj-tab';
+      btn.textContent = p.city;
+      btn.addEventListener('click', () => selectProject(i));
+      projTabsEl.appendChild(btn);
+    });
+    selectProject(0);
+
+    // Materials Guide Tabs (real macro photography)
+    const matTabsEl = document.getElementById('mat-tabs');
+    const matImg = document.getElementById('mat-img');
+    const matInfoEl = document.getElementById('mat-info');
+    function selectMaterial(idx) {
+      const m = SITE_CONFIG.materials[idx];
+      [...matTabsEl.children].forEach((b, i) => {
+        b.classList.toggle('on', i === idx);
+        b.setAttribute('aria-selected', String(i === idx));
+      });
+      matImg.src = m.photo;
+      matImg.alt = `${m.name} closeup sample photograph`;
+      matInfoEl.innerHTML = `
+        <div class="mono" style="color:var(--acc-light)">${m.tag}</div>
+        <h3>${m.name}</h3>
+        <p>${m.desc}</p>
+        <div class="mat-specs">
+          <div class="mat-spec"><small>Appearance</small><span>${m.appearance}</span></div>
+          <div class="mat-spec"><small>Common Benefits</small><span>${m.benefits}</span></div>
+          <div class="mat-spec"><small>Maintenance</small><span>${m.maintenance}</span></div>
+          <div class="mat-spec"><small>Suitable Applications</small><span>${m.applications}</span></div>
+        </div>
+      `;
+    }
+    SITE_CONFIG.materials.forEach((m, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.className = 'proj-tab';
+      btn.textContent = m.short;
+      btn.addEventListener('click', () => selectMaterial(i));
+      matTabsEl.appendChild(btn);
+    });
+    selectMaterial(0);
+
+    // Testimonials Carousel
+    let testiIdx = 0;
+    const testiDotsEl = document.getElementById('testi-dots');
+    function renderTestimonial(idx) {
+      testiIdx = (idx + SITE_CONFIG.testimonials.length) % SITE_CONFIG.testimonials.length;
+      const t = SITE_CONFIG.testimonials[testiIdx];
+      document.getElementById('testi-tag').textContent = 'Sample Homeowner Review · Demo Placeholder';
+      document.getElementById('testi-quote').textContent = t.quote;
+      document.getElementById('testi-author').textContent = t.author;
+      document.getElementById('testi-meta').textContent = t.meta;
+      [...testiDotsEl.children].forEach((d, i) => d.classList.toggle('on', i === testiIdx));
+    }
+    SITE_CONFIG.testimonials.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Show sample review ${i + 1}`);
+      b.addEventListener('click', () => renderTestimonial(i));
+      testiDotsEl.appendChild(b);
+    });
+    document.getElementById('testi-prev').addEventListener('click', () => renderTestimonial(testiIdx - 1));
+    document.getElementById('testi-next').addEventListener('click', () => renderTestimonial(testiIdx + 1));
+    renderTestimonial(0);
+
+    // DFW Interactive Map + City Selector
+    const dfwNodesG = document.getElementById('dfw-nodes');
+    const cityPillsEl = document.getElementById('city-pills');
+    const cityDetailEl = document.getElementById('city-detail');
+    function selectCity(idx) {
+      const c = SITE_CONFIG.cities[idx];
+      [...cityPillsEl.children].forEach((b, i) => b.classList.toggle('on', i === idx));
+      [...dfwNodesG.children].forEach((g, i) => g.classList.toggle('on', i === idx));
+      cityDetailEl.innerHTML = `
+        <div class="mono" style="color:var(--acc-light)">Active Coverage Area · North Texas</div>
+        <h3>${c.name}, TX</h3>
+        <p>${c.note}</p>
+        <button type="button" class="svc-link" style="margin-top:16px" id="city-cta">Schedule a ${c.name} estimate →</button>
+      `;
+      cityDetailEl.querySelector('#city-cta').addEventListener('click', () => {
+        document.getElementById('f-desc').value = `Property located in ${c.name}, TX. `;
+        document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+    SITE_CONFIG.cities.forEach((c, i) => {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'city-pill';
+      pill.textContent = c.name;
+      pill.addEventListener('click', () => selectCity(i));
+      cityPillsEl.appendChild(pill);
+
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'map-node');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', `${c.name}, Texas`);
+      const labelDy = c.name === 'Allen' || c.name === 'Richardson' ? 18 : -13;
+      const anchor = c.name === 'Fort Worth' ? 'start' : 'middle';
+      const dx = c.name === 'Fort Worth' ? -10 : 0;
+      g.innerHTML = `
+        <circle cx="${c.x}" cy="${c.y}" r="14" fill="rgba(228,180,135,0.12)"/>
+        <circle class="core" cx="${c.x}" cy="${c.y}" r="5" fill="#c98f5f" stroke="#0e1116" stroke-width="2"/>
+        <text x="${c.x + dx}" y="${c.y + labelDy}" text-anchor="${anchor}" fill="rgba(246,241,232,0.78)" font-family="Geist, sans-serif" font-size="11.5">${c.name}</text>
+      `;
+      g.addEventListener('click', () => selectCity(i));
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCity(i); } });
+      dfwNodesG.appendChild(g);
+    });
+    selectCity(0);
+
+    // FAQ Accordions
+    const faqListEl = document.getElementById('faq-list');
+    SITE_CONFIG.faqs.forEach((f, i) => {
+      const item = document.createElement('div');
+      item.className = 'faq-item' + (i === 0 ? ' open' : '');
+      item.innerHTML = `
+        <button type="button" class="faq-q" aria-expanded="${i === 0}" aria-controls="faq-a-${i}">
+          <span>${f.q}</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-a-${i}"><div><p>${f.a}</p></div></div>
+      `;
+      const btn = item.querySelector('.faq-q');
+      btn.addEventListener('click', () => {
+        const open = !item.classList.contains('open');
+        item.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      faqListEl.appendChild(item);
+    });
+
+    // Brief Panel chips & demo submission
+    document.querySelectorAll('#brief-chips .chip').forEach(ch => {
+      ch.addEventListener('click', () => ch.classList.toggle('on'));
+    });
+    const briefForm = document.getElementById('brief');
+    const briefBtn = document.getElementById('brief-submit');
+    const briefTxt = document.getElementById('brief-submit-text');
+    const briefArr = document.getElementById('brief-submit-arrow');
+    briefForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const first = (document.getElementById('brief-name').value.trim().split(/\s+/)[0] || '');
+      briefBtn.classList.add('done');
+      briefTxt.textContent = first ? `Demo previewed, ${first} — not sent` : 'Demo previewed — add name to test';
+      briefArr.textContent = '✓';
+      setTimeout(() => {
+        briefBtn.classList.remove('done');
+        briefTxt.textContent = 'Preview Demo Submission';
+        briefArr.textContent = '→';
+      }, 3600);
+    });
+
+    // Full Estimate Form validation & simulated demo submission
+    const estForm = document.getElementById('estimate-form');
+    const estFeedback = document.getElementById('form-feedback');
+    estForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const zip = document.getElementById('f-zip').value.trim();
+      const service = document.getElementById('f-service').value;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const zipOk = /^\d{5}(-\d{4})?$/.test(zip);
+      if (!name || !phone || !emailOk || !zipOk) {
+        estFeedback.className = 'form-feedback err';
+        estFeedback.textContent = 'Please complete your name, phone number, a valid email address, and a 5-digit ZIP code.';
+        return;
+      }
+      estFeedback.className = 'form-feedback ok';
+      estFeedback.innerHTML = `<strong>Demo Confirmation (Nothing Sent):</strong> Thanks, ${name.replace(/</g, '&lt;')}. In a live deployment, this would route your <em>${service}</em> inquiry for ZIP ${zip} to the contractor’s CRM or email inbox. No network request was made in this sales demo.`;
+      estForm.reset();
+    });
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function setMenu(open) {
+      mobileMenu.classList.toggle('open', open);
+      mobileMenu.setAttribute('aria-hidden', String(!open));
+      menuBtn.setAttribute('aria-expanded', String(open));
+    }
+    menuBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    // Scroll targets for walkthrough track fractions
+    const trackEl = document.getElementById('track');
+    function getTrackMax() {
+      return Math.max(1, trackEl.offsetHeight - window.innerHeight);
+    }
+    document.querySelectorAll('[data-scroll-target]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        const frac = parseFloat(el.dataset.scrollTarget);
+        window.scrollTo({ top: frac * getTrackMax(), behavior: 'smooth' });
+        setMenu(false);
+      });
+    });
+
+    // Reveal animations for editorial sections below
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ─────────────────────────────────────────────
+     * 7. THREE.JS SCROLL-DRIVEN 3D HOUSE WALKTHROUGH
+     *    Luxury North Texas Residence with Standing Seam Roof
+     * ───────────────────────────────────────────── */
+    const glCanvas = document.getElementById('gl');
+    const heroPhotoEl = document.getElementById('hero-photo');
+    const colEl = document.getElementById('col');
+    const marksEl = document.getElementById('marks');
+    const dockEl = document.getElementById('dock');
+    const railEl = document.getElementById('rail');
+    const headerEl = document.getElementById('site-header');
+    const heroEl = document.getElementById('hero');
+    const sEls = [
+      document.getElementById('s1'),
+      document.getElementById('s2'),
+      document.getElementById('s3'),
+      document.getElementById('s4')
+    ];
+    const dockBtns = [...dockEl.querySelectorAll('button')];
+    const railFills = [...railEl.querySelectorAll('.rail-bar i')];
+
+    const secRanges = [
+      { id: 's1', start: 0.18, end: 0.37, bg: '15,23,32' },
+      { id: 's2', start: 0.40, end: 0.60, bg: '14,26,22' },
+      { id: 's3', start: 0.63, end: 0.81, bg: '29,21,18' },
+      { id: 's4', start: 0.84, end: 1.005, bg: '17,20,30' }
+    ];
+
+    /* ── Independent, Bulletproof Scroll UI Engine (works even if WebGL is slow/unavailable) ── */
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollState = {
+      pT: clamp(window.scrollY / getTrackMax(), 0, 1),
+      pS: clamp(window.scrollY / getTrackMax(), 0, 1),
+      pastWalk: false,
+      onFrame: null
+    };
+
+    function updateUI(pS, scrollY, maxTrack) {
+      const pastWalk = scrollY >= maxTrack + 40;
+      scrollState.pastWalk = pastWalk;
+
+      headerEl.classList.toggle('scrolled', scrollY > 30);
+      glCanvas.classList.toggle('dim', pastWalk);
+      dockEl.classList.toggle('hide', pastWalk);
+      railEl.classList.toggle('hide', pastWalk);
+
+      // Photorealistic hero estate photo zooms subtly and crossfades smoothly into 3D walkthrough
+      const heroAlpha = pastWalk ? 0 : clamp(1 - smoothstep(0.015, 0.11, pS), 0, 1);
+      heroPhotoEl.style.opacity = heroAlpha.toFixed(3);
+      heroPhotoEl.style.visibility = heroAlpha <= 0.01 ? 'hidden' : 'visible';
+      if (heroAlpha > 0.01) {
+        const heroScale = 1 + pS * 1.1;
+        heroPhotoEl.style.transform = `scale(${heroScale.toFixed(3)}) translate3d(0, ${(-pS * 60).toFixed(1)}px, 0)`;
+      }
+
+      const showHero = !pastWalk && pS < 0.075;
+      heroEl.classList.toggle('on', showHero);
+
+      let activeBg = showHero ? '12,16,23' : null;
+      let activeSec = -1;
+      secRanges.forEach((r, idx) => {
+        const on = !pastWalk && pS >= r.start && pS < r.end;
+        sEls[idx].classList.toggle('on', on);
+        if (on) { activeBg = r.bg; activeSec = idx; }
+        const fillPct = clamp((pS - r.start + 0.04) / (r.end - r.start), 0, 1) * 100;
+        railFills[idx].style.height = `${fillPct}%`;
+      });
+      colEl.classList.toggle('on', !pastWalk && !!activeBg);
+      colEl.classList.toggle('full', activeSec === 3);
+      if (activeBg) colEl.style.setProperty('--bg', activeBg);
+
+      briefForm.classList.toggle('on', !pastWalk && pS >= 0.84);
+      const dIdx = pS < 0.10 ? -1 : pS < 0.39 ? 0 : pS < 0.62 ? 1 : pS < 0.83 ? 2 : 3;
+      dockBtns.forEach((b, i) => b.classList.toggle('on', i === dIdx));
+    }
+
+    // Immediate sync on load + every scroll event (zero flash on refresh!)
+    let lastScrollT = performance.now();
+    updateUI(scrollState.pS, window.scrollY, getTrackMax());
+    window.addEventListener('scroll', () => {
+      const maxTrack = getTrackMax();
+      scrollState.pT = clamp(window.scrollY / maxTrack, 0, 1);
+      if (reducedMotion || window.scrollY >= maxTrack + 40) {
+        scrollState.pS = scrollState.pT;
+        updateUI(scrollState.pS, window.scrollY, maxTrack);
+      }
+    }, { passive: true });
+
+    function masterTick(now) {
+      requestAnimationFrame(masterTick);
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastScrollT) / 1000));
+      lastScrollT = now;
+      const maxTrack = getTrackMax();
+      const sy = window.scrollY;
+      scrollState.pT = clamp(sy / maxTrack, 0, 1);
+      if (reducedMotion || sy >= maxTrack + 40) {
+        scrollState.pS = scrollState.pT;
+      } else {
+        scrollState.pS += (scrollState.pT - scrollState.pS) * (1 - Math.exp(-dt * 8.5));
+      }
+      updateUI(scrollState.pS, sy, maxTrack);
+      if (scrollState.onFrame) scrollState.onFrame(now, dt, scrollState.pS, scrollState.pastWalk);
+    }
+    requestAnimationFrame(masterTick);
+
+    async function initThree() {
+      await waitFonts();
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, powerPreference: 'high-performance' });
+      } catch (err) {
+        document.getElementById('gl-fallback').classList.add('show');
+        return;
+      }
+      try {
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.32;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.autoUpdate = false;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x161d29, 0.013);
+
+      const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 600);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+      // Direct hardware-accelerated rendering (skips 4x HalfFloat MSAA composer bottleneck for silky 60fps)
+      const composer = {
+        setPixelRatio() {},
+        setSize() {},
+        render() { renderer.render(scene, camera); }
+      };
+
+      /* ── CanvasTexture helpers ── */
+      function ctex(w, h, draw, repeat) {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        draw(ctx, w, h);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        if (repeat) {
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(repeat[0], repeat[1]);
+        }
+        return tex;
+      }
+      function noise(ctx, w, h, n, alpha, cols) {
+        for (let i = 0; i < n; i++) {
+          ctx.fillStyle = pick(cols);
+          ctx.globalAlpha = alpha * rnd();
+          const sz = rnd() < 0.1 ? 2 : 1;
+          ctx.fillRect(rnd() * w, rnd() * h, sz, sz);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function chevronFloor(ctx, w, h, colFn, gapCol, noiseAlpha, noiseCols) {
+        const bw = 128, ph = 32;
+        for (let b = 0; b < w / bw + 1; b++) {
+          const dir = b % 2 === 0 ? 0.5 : -0.5;
+          const x0 = b * bw;
+          for (let y = -bw; y < h + bw; y += ph) {
+            ctx.beginPath();
+            ctx.moveTo(x0, y);
+            ctx.lineTo(x0 + bw, y + bw * dir);
+            ctx.lineTo(x0 + bw, y + bw * dir + ph);
+            ctx.lineTo(x0, y + ph);
+            ctx.closePath();
+            ctx.fillStyle = colFn();
+            ctx.fill();
+            ctx.strokeStyle = gapCol;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+        noise(ctx, w, h, 26000, noiseAlpha, noiseCols);
+      }
+
+      /* ── Architectural Procedural Textures ── */
+      const texWalnutFloor = ctex(512, 512, (ctx, w, h) => {
+        chevronFloor(ctx, w, h, () => `hsl(${R(20,28)},${R(36,48)}%,${R(16,24)}%)`, 'rgba(8,4,2,.72)', 0.11, ['#000', '#d8b496']);
+      }, [2, 2]);
+      const texOakFloor = ctex(512, 512, (ctx, w, h) => {
+        chevronFloor(ctx, w, h, () => `hsl(${R(28,36)},${R(38,50)}%,${R(36,46)}%)`, 'rgba(55,28,10,.46)', 0.09, ['#000', '#f6dfc4']);
+      }, [2, 2]);
+      const texStoneTile = ctex(512, 512, (ctx, w, h) => {
+        ctx.fillStyle = '#d3cbbd'; ctx.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y += 64) {
+          for (let x = 0; x < w; x += 64) {
+            ctx.fillStyle = `hsl(${R(30,40)},${R(14,22)}%,${R(74,82)}%)`;
+            ctx.fillRect(x + 1, y + 1, 62, 62);
+          }
+        }
+        noise(ctx, w, h, 18000, 0.09, ['#000', '#f6efe2']);
+      }, [2, 2]);
+      const texWall = ctex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#ece9e3'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fillRect(0, 0, 2, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(2, 0, 1, h);
+        noise(ctx, w, h, 7000, 0.045, ['#000', '#fff']);
+      }, [5, 2]);
+      const texWalnut = ctex(512, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#4a2e1d'; ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 85; i++) {
+          ctx.beginPath();
+          const y0 = R(0, h), amp = R(2, 6);
+          ctx.strokeStyle = rnd() < 0.6 ? `rgba(18,8,3,${R(.1,.28)})` : `rgba(155,104,68,${R(.08,.22)})`;
+          ctx.lineWidth = R(0.6, 2.2);
+          for (let x = 0; x <= w; x += 16) ctx.lineTo(x, y0 + Math.sin(x * 0.03 + i) * amp);
+          ctx.stroke();
+        }
+        noise(ctx, w, h, 4500, 0.08, ['#000', '#c89b72']);
+      });
+      // Texas limestone / warm stucco siding
+      const texSiding = ctex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#e6dfd3'; ctx.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y += 32) {
+          ctx.fillStyle = 'rgba(110,92,72,0.16)'; ctx.fillRect(0, y, w, 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(0, y + 2, w, 1);
+        }
+        noise(ctx, w, h, 9000, 0.06, ['#786a5c', '#fffaf0']);
+      }, [4, 2]);
+      // HERO Standing Seam Architectural Metal Roof texture (dark bronze charcoal with vertical ribs)
+      const texRoofMetal = ctex(512, 512, (ctx, w, h) => {
+        ctx.fillStyle = '#20242c'; ctx.fillRect(0, 0, w, h);
+        for (let x = 0; x < w; x += 32) {
+          const g = ctx.createLinearGradient(x, 0, x + 32, 0);
+          g.addColorStop(0, '#181b21');
+          g.addColorStop(0.5, '#2b303a');
+          g.addColorStop(1, '#181b21');
+          ctx.fillStyle = g;
+          ctx.fillRect(x, 0, 32, h);
+          // Raised seam rib highlight
+          ctx.fillStyle = '#0d0f14'; ctx.fillRect(x, 0, 4, h);
+          ctx.fillStyle = 'rgba(201,143,95,0.42)'; ctx.fillRect(x + 4, 0, 2, h);
+        }
+        noise(ctx, w, h, 8000, 0.07, ['#000', '#c98f5f']);
+      }, [4, 2]);
+      // Warm Texas brick for chimney
+      const texBrick = ctex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#c8bfb0'; ctx.fillRect(0, 0, w, h);
+        for (let r = 0; r < 10; r++) {
+          const off = (r % 2) * 32;
+          for (let x = -32; x < w + 32; x += 64) {
+            ctx.fillStyle = `hsl(${R(12,22)},${R(28,42)}%,${R(26,36)}%)`;
+            ctx.fillRect(x + off + 2, r * 28 + 2, 60, 24);
+          }
+        }
+        noise(ctx, w, h, 6000, 0.09, ['#000', '#e8d8c8']);
+      }, [2, 3]);
+      // Lawn grass (deep evening Texas green)
+      const texGrass = ctex(512, 512, (ctx, w, h) => {
+        ctx.fillStyle = '#243c26'; ctx.fillRect(0, 0, w, h);
+        noise(ctx, w, h, 50000, 0.36, ['#182919', '#385738', '#2a482d']);
+      }, [80, 80]);
+      // Asphalt road
+      const texAsphalt = ctex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#202228'; ctx.fillRect(0, 0, w, h);
+        noise(ctx, w, h, 24000, 0.3, ['#111216', '#3d414c']);
+      }, [60, 2]);
+      // Rugs (editorial neutral-warm geometric patterns)
+      function makeRug(field, border, accent, cream) {
+        return ctex(512, 340, (ctx, w, h) => {
+          ctx.fillStyle = field; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = border; ctx.lineWidth = 18; ctx.strokeRect(12, 12, w - 24, h - 24);
+          ctx.strokeStyle = cream; ctx.lineWidth = 2; ctx.strokeRect(24, 24, w - 48, h - 48);
+          ctx.strokeStyle = accent; ctx.lineWidth = 10; ctx.strokeRect(36, 36, w - 72, h - 72);
+          // Central diamond medallion
+          ctx.save();
+          ctx.translate(w / 2, h / 2);
+          [[100, 72, border], [68, 48, accent], [34, 24, cream]].forEach(([rx, ry, c]) => {
+            ctx.beginPath(); ctx.moveTo(0, -ry); ctx.lineTo(rx, 0); ctx.lineTo(0, ry); ctx.lineTo(-rx, 0); ctx.closePath();
+            ctx.fillStyle = c; ctx.fill();
+          });
+          ctx.restore();
+          noise(ctx, w, h, 26000, 0.16, ['#000', cream]);
+        });
+      }
+      const texRugLiving = makeRug('#2a2926', '#18191c', '#9b6b43', '#dfd3be');
+      const texRugOffice = makeRug('#202b28', '#15191a', '#a37b52', '#dcd2bf');
+      const texRugBed = makeRug('#2b242a', '#18151d', '#9e6c4b', '#ded2c1');
+
+      // Monitor code screen (project specs dashboard)
+      const texScreen = ctex(256, 160, (ctx, w, h) => {
+        ctx.fillStyle = '#0e131d'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#1b2434'; ctx.fillRect(0, 0, w, 16);
+        const cols = ['#e4b487', '#b8d4be', '#c9d2e0', '#d4a373'];
+        for (let i = 0; i < 14; i++) {
+          ctx.fillStyle = pick(cols);
+          ctx.globalAlpha = 0.72;
+          ctx.fillRect(14, 26 + i * 9, R(45, 195), 3);
+        }
+        ctx.globalAlpha = 1;
+      });
+      // Clock face
+      const texClock = ctex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#eae2d4'; ctx.fillRect(0, 0, w, h);
+        ctx.translate(128, 128);
+        for (let i = 0; i < 12; i++) {
+          ctx.save(); ctx.rotate(i * Math.PI / 6);
+          ctx.fillStyle = '#1e1b18';
+          ctx.fillRect(-2, -110, 4, i % 3 === 0 ? 18 : 10);
+          ctx.restore();
+        }
+        ctx.strokeStyle = '#1e1b18'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(42, -32); ctx.stroke();
+        ctx.strokeStyle = '#b67d4e'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-16, -78); ctx.stroke();
+      });
+      // Framed architectural prints
+      const texArtArch = ctex(300, 400, (ctx, w, h) => {
+        ctx.fillStyle = '#eae2d3'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#20242c'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(40, 220); ctx.lineTo(150, 95); ctx.lineTo(260, 220); ctx.closePath(); ctx.stroke();
+        ctx.fillStyle = '#c98f5f'; ctx.fillRect(100, 220, 100, 120);
+        ctx.fillStyle = '#2b303a'; ctx.fillRect(40, 220, 60, 120);
+        noise(ctx, w, h, 2400, 0.06, ['#000', '#fff']);
+      });
+      const texArtHorizon = ctex(360, 460, (ctx, w, h) => {
+        const sg = ctx.createLinearGradient(0, 0, 0, h);
+        sg.addColorStop(0, '#1e2736'); sg.addColorStop(0.55, '#c98f5f'); sg.addColorStop(1, '#261e19');
+        ctx.fillStyle = sg; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#f6e1c1'; ctx.beginPath(); ctx.arc(240, 210, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#181a20'; ctx.beginPath(); ctx.moveTo(0, 320); ctx.quadraticCurveTo(180, 265, 360, 330); ctx.lineTo(360, 460); ctx.lineTo(0, 460); ctx.fill();
+      });
+
+      // Sky background texture (Texas dusk/midnight slate with stars + crescent moon)
+      const texSky = ctex(1024, 1024, (ctx, w, h) => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#090d14');
+        g.addColorStop(0.45, '#151f2e');
+        g.addColorStop(0.75, '#26303d');
+        g.addColorStop(1, '#31343b');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 480; i++) {
+          const sx = rnd() * w, sy = rnd() * 620, r = R(0.5, 1.5);
+          ctx.fillStyle = `rgba(255,248,236,${R(0.2, 0.85) * (1 - sy / 680)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+        }
+        const mg = ctx.createRadialGradient(730, 250, 12, 730, 250, 140);
+        mg.addColorStop(0, 'rgba(255,244,224,1)');
+        mg.addColorStop(0.18, 'rgba(255,235,205,0.9)');
+        mg.addColorStop(0.26, 'rgba(228,180,135,0.22)');
+        mg.addColorStop(1, 'rgba(228,180,135,0)');
+        ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(730, 250, 140, 0, Math.PI * 2); ctx.fill();
+      });
+      scene.background = texSky;
+
+      // Desk project print textures (5 DFW spec sheets painted with our real sample photography)
+      const texPrints = SITE_CONFIG.projects.map((p, idx) => {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 640;
+        const ctx = c.getContext('2d');
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const drawSheet = (img) => {
+          ctx.fillStyle = '#f2ede4'; ctx.fillRect(0, 0, 512, 640);
+          ctx.fillStyle = '#1e1b18';
+          ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('RIDGE CRAFT', 30, 32);
+          ctx.textAlign = 'right';
+          ctx.fillText('DFW SPEC', 482, 32);
+          ctx.textAlign = 'left';
+          if (img) {
+            ctx.drawImage(img, 30, 50, 452, 320);
+          } else {
+            const pc = document.createElement('canvas');
+            drawRoofIllustration(pc, { width: 452, height: 320, roof: p.palette.roof, trim: p.palette.trim, wall: p.palette.wall, mode: p.material.toLowerCase().includes('metal') ? 'standing-seam' : 'gable' });
+            ctx.drawImage(pc, 30, 50, 452, 320);
+          }
+          ctx.fillStyle = '#1c1916';
+          ctx.font = 'italic 400 48px "Instrument Serif", Georgia, serif';
+          ctx.fillText(p.title.split(' ').slice(0, 2).join(' '), 30, 434);
+          ctx.fillStyle = '#7c7062'; ctx.font = '500 11px "Geist Mono", monospace';
+          ctx.fillText('LOCATION', 30, 488); ctx.fillText('SYSTEM', 195, 488);
+          ctx.fillStyle = '#1d1916'; ctx.font = '500 18px "Geist", sans-serif';
+          ctx.fillText(p.city, 30, 516); ctx.fillText(p.meta.split('·')[0].trim(), 195, 516);
+          ctx.fillStyle = '#c98f5f'; ctx.beginPath(); ctx.arc(36, 598, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#5e554a'; ctx.font = '500 11px "Geist Mono", monospace';
+          ctx.fillText('SAMPLE PROJECT SPECIFICATION — DFW', 50, 602);
+          tex.needsUpdate = true;
+        };
+        drawSheet(null);
+        const im = new Image();
+        im.onload = () => drawSheet(im);
+        im.src = p.afterPhoto;
+        return tex;
+      });
+
+      /* ── Materials ── */
+      const M = {
+        siding: new THREE.MeshStandardMaterial({ map: texSiding, roughness: 0.85, envMapIntensity: 0.14 }),
+        cap: new THREE.MeshStandardMaterial({ color: 0xeae3d5, roughness: 0.65, envMapIntensity: 0.12 }),
+        trim: new THREE.MeshStandardMaterial({ color: 0x1e222a, roughness: 0.55, envMapIntensity: 0.15 }),
+        copper: new THREE.MeshStandardMaterial({ color: 0xc98f5f, roughness: 0.34, metalness: 0.78, envMapIntensity: 0.35 }),
+        ceiling: new THREE.MeshStandardMaterial({ color: 0xeae3d6, roughness: 0.95, envMapIntensity: 0.08 }),
+        foundation: new THREE.MeshStandardMaterial({ color: 0x5c5750, roughness: 0.95, envMapIntensity: 0.1 }),
+        roof: new THREE.MeshStandardMaterial({ map: texRoofMetal, roughness: 0.42, metalness: 0.48, envMapIntensity: 0.25 }),
+        brick: new THREE.MeshStandardMaterial({ map: texBrick, roughness: 0.88, envMapIntensity: 0.12 }),
+        // Interior room walls (sophisticated architectural palette)
+        wallLiving: new THREE.MeshStandardMaterial({ map: texWall, color: 0x2f3b49, roughness: 0.86, envMapIntensity: 0.12 }),
+        wallOffice: new THREE.MeshStandardMaterial({ map: texWall, color: 0x2c4239, roughness: 0.86, envMapIntensity: 0.12 }),
+        wallBath:   new THREE.MeshStandardMaterial({ map: texWall, color: 0x4c3f39, roughness: 0.84, envMapIntensity: 0.12 }),
+        wallBed:    new THREE.MeshStandardMaterial({ map: texWall, color: 0x2e3144, roughness: 0.86, envMapIntensity: 0.12 }),
+        floorWalnut: new THREE.MeshStandardMaterial({ map: texWalnutFloor, roughness: 0.48, envMapIntensity: 0.14 }),
+        floorTile:   new THREE.MeshStandardMaterial({ map: texStoneTile, roughness: 0.35, envMapIntensity: 0.14 }),
+        floorOak:    new THREE.MeshStandardMaterial({ map: texOakFloor, roughness: 0.52, envMapIntensity: 0.14 }),
+        walnut: new THREE.MeshStandardMaterial({ map: texWalnut, roughness: 0.46, envMapIntensity: 0.16 }),
+        dark:   new THREE.MeshStandardMaterial({ color: 0x16181e, roughness: 0.55, envMapIntensity: 0.14 }),
+        metal:  new THREE.MeshStandardMaterial({ color: 0x20232a, roughness: 0.38, metalness: 0.72, envMapIntensity: 0.25 }),
+        brass:  new THREE.MeshStandardMaterial({ color: 0xc99c62, roughness: 0.3, metalness: 0.88, envMapIntensity: 0.35 }),
+        cream:  new THREE.MeshStandardMaterial({ color: 0xe6ddd0, roughness: 0.78, envMapIntensity: 0.12 }),
+        leather:new THREE.MeshStandardMaterial({ color: 0x7b4c2d, roughness: 0.45, envMapIntensity: 0.16 }),
+        slate:  new THREE.MeshStandardMaterial({ color: 0x2b313b, roughness: 0.6, envMapIntensity: 0.14 }),
+        sheet:  new THREE.MeshStandardMaterial({ color: 0xe9e3d8, roughness: 0.9, envMapIntensity: 0.1 }),
+        duvet:  new THREE.MeshStandardMaterial({ color: 0x454e5d, roughness: 0.95, envMapIntensity: 0.1 }),
+        glass:  new THREE.MeshStandardMaterial({ color: 0xbed0e8, transparent: true, opacity: 0.14, roughness: 0.06, metalness: 0.3, side: THREE.DoubleSide, depthWrite: false }),
+        coffeeGlass: new THREE.MeshStandardMaterial({ color: 0x0e1218, roughness: 0.12, metalness: 0.35, envMapIntensity: 0.3 }),
+        mirror: new THREE.MeshStandardMaterial({ color: 0x2e3645, roughness: 0.06, metalness: 0.92, envMapIntensity: 0.4 }),
+        doorWood: new THREE.MeshStandardMaterial({ color: 0x3b2a20, roughness: 0.45, envMapIntensity: 0.16 }),
+        // Emissives (architectural warm lighting + subtle bronze bloom)
+        glow:   new THREE.MeshStandardMaterial({ color: 0xffebd0, emissive: 0xffc682, emissiveIntensity: 3.4, roughness: 0.3 }),
+        glowS:  new THREE.MeshStandardMaterial({ color: 0xffe2b5, emissive: 0xffb86b, emissiveIntensity: 2.2, roughness: 0.35 }),
+        winGlow:new THREE.MeshStandardMaterial({ color: 0xffe4b8, emissive: 0xffb764, emissiveIntensity: 1.9, roughness: 0.4 }),
+        paperLamp: new THREE.MeshStandardMaterial({ color: 0xfff3df, emissive: 0xffd294, emissiveIntensity: 0.8, roughness: 0.9, side: THREE.DoubleSide }),
+        screen: new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: texScreen, emissiveIntensity: 0.95 }),
+        grass:  new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.95, envMapIntensity: 0.06 }),
+        asphalt:new THREE.MeshStandardMaterial({ map: texAsphalt, roughness: 0.9, envMapIntensity: 0.08 }),
+        stone:  new THREE.MeshStandardMaterial({ color: 0xc2b9aa, roughness: 0.88, envMapIntensity: 0.1 }),
+        concrete: new THREE.MeshStandardMaterial({ color: 0x7e7a74, roughness: 0.92, envMapIntensity: 0.08 }),
+        leaf:   new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.58, side: THREE.DoubleSide, envMapIntensity: 0.12 }),
+        stem:   new THREE.MeshStandardMaterial({ color: 0x4b3e2b, roughness: 0.9 }),
+        potBlk: new THREE.MeshStandardMaterial({ color: 0x1d1e22, roughness: 0.45 }),
+        potTer: new THREE.MeshStandardMaterial({ color: 0x86543d, roughness: 0.82 }),
+        soil:   new THREE.MeshStandardMaterial({ color: 0x261c14, roughness: 1 }),
+        books:  new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78, envMapIntensity: 0.1 })
+      };
+
+      const allLights = [];
+      function addPoint(x, y, z, color = 0xffc27e, intensity = 4.5, dist = 8) {
+        const l = new THREE.PointLight(color, intensity, dist, 1.7);
+        l.position.set(x, y, z);
+        scene.add(l);
+        allLights.push(l);
+        return l;
+      }
+
+      /* ── Reusable Builders ── */
+      function box(w, h, d, mat, x = 0, y = 0, z = 0, parent = scene) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z);
+        m.castShadow = mat !== M.glass;
+        m.receiveShadow = true;
+        parent.add(m);
+        return m;
+      }
+      function rbox(w, h, d, r, mat, x = 0, y = 0, z = 0, parent = scene) {
+        const rr = Math.min(r, Math.min(w, h, d) * 0.48);
+        const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, rr), mat);
+        m.position.set(x, y, z);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        parent.add(m);
+        return m;
+      }
+      function framed(x, y, z, ry, w, h, tex) {
+        const g = new THREE.Group();
+        g.position.set(x, y, z); g.rotation.y = ry;
+        box(w + 0.08, h + 0.08, 0.04, M.dark, 0, 0, 0.02, g);
+        box(w + 0.02, h + 0.02, 0.006, M.cream, 0, 0, 0.043, g);
+        const art = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.86, h * 0.86), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.72, envMapIntensity: 0.1 }));
+        art.position.z = 0.047;
+        g.add(art);
+        scene.add(g);
+      }
+      function booksRow(len, depth = 0.2, fill = 0.9, parent, px, py, pz) {
+        const palette = [0xe6dccb, 0x7c4430, 0x2a3446, 0x2f4b44, 0xc9a878, 0x24262b, 0xeee8dc, 0x623d2d];
+        const items = [];
+        let cur = -len / 2;
+        while (cur < len / 2 - 0.05) {
+          if (rnd() > fill) { cur += R(0.08, 0.18); continue; }
+          const bw = R(0.025, 0.048), bh = R(0.17, 0.28), bd = depth * R(0.82, 1);
+          if (cur + bw > len / 2) break;
+          items.push({ x: cur + bw / 2, w: bw, h: bh, d: bd, c: pick(palette) });
+          cur += bw + 0.004;
+        }
+        if (!items.length) return;
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M.books, items.length);
+        const dm = new THREE.Object3D();
+        const col = new THREE.Color();
+        items.forEach((it, i) => {
+          dm.position.set(it.x, it.h / 2, 0);
+          dm.scale.set(it.w, it.h, it.d);
+          dm.updateMatrix();
+          im.setMatrixAt(i, dm.matrix);
+          im.setColorAt(i, col.setHex(it.c));
+        });
+        im.position.set(px, py, pz);
+        im.castShadow = true; im.receiveShadow = true;
+        parent.add(im);
+      }
+      function bookcase(w, h, d, shelves, x, z, ry) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z); g.rotation.y = ry;
+        box(w, h, 0.03, M.walnut, 0, h / 2, -d / 2 + 0.015, g);
+        box(0.04, h, d, M.walnut, -w / 2 + 0.02, h / 2, 0, g);
+        box(0.04, h, d, M.walnut, w / 2 - 0.02, h / 2, 0, g);
+        for (let i = 0; i <= shelves; i++) {
+          const sy = 0.06 + i * (h - 0.1) / shelves;
+          box(w - 0.06, 0.035, d - 0.02, M.walnut, 0, sy, 0, g);
+          if (i < shelves) booksRow(w - 0.12, d * 0.82, 0.86, g, 0, sy + 0.018, 0.01);
+        }
+        scene.add(g);
+      }
+      function globeLamp(x, y, z, intensity = 0, dist = 6.5) {
+        const g = new THREE.Group();
+        g.position.set(x, y, z);
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.082, 0.026, 20), M.brass);
+        base.position.y = 0.013; g.add(base);
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.25, 10), M.brass);
+        stem.position.y = 0.15; g.add(stem);
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 16), M.glow);
+        orb.position.y = 0.34; g.add(orb);
+        scene.add(g);
+        if (intensity > 0) addPoint(x, y + 0.34, z, 0xffc682, intensity, dist, false);
+      }
+      function addPlant(x, y, z, scale = 1, potMat = M.potBlk, tall = false) {
+        const g = new THREE.Group();
+        g.position.set(x, y, z);
+        g.scale.setScalar(scale);
+        g.rotation.y = R(0, Math.PI * 2);
+        const pts = [new THREE.Vector2(0, 0), new THREE.Vector2(0.18, 0), new THREE.Vector2(0.24, 0.38), new THREE.Vector2(0.255, 0.42), new THREE.Vector2(0.22, 0.42)];
+        const pot = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), potMat);
+        pot.castShadow = true; pot.receiveShadow = true; g.add(pot);
+        const soil = new THREE.Mesh(new THREE.CircleGeometry(0.22, 16), M.soil);
+        soil.rotation.x = -Math.PI / 2; soil.position.y = 0.39; g.add(soil);
+
+        const leafGeos = [];
+        const stemGeos = [];
+        const leafCols = [0x264428, 0x335933, 0x1e3820, 0x3d683b];
+        const count = tall ? 14 : 9;
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + R(-0.2, 0.2);
+          const len = tall ? R(0.6, 1.35) : R(0.38, 0.8);
+          const out = tall ? R(0.16, 0.45) : R(0.16, 0.38);
+          const sg = new THREE.CylinderGeometry(0.008, 0.012, len, 5);
+          sg.translate(0, len / 2, 0);
+          sg.rotateZ(-Math.atan2(out, len));
+          sg.rotateY(ang);
+          sg.translate(0, 0.38, 0);
+          stemGeos.push(sg);
+
+          const shape = new THREE.Shape();
+          shape.moveTo(0, 0);
+          shape.quadraticCurveTo(0.14, 0.14, 0, 0.36);
+          shape.quadraticCurveTo(-0.14, 0.14, 0, 0);
+          const lg = new THREE.ShapeGeometry(shape, 5);
+          const pos = lg.attributes.position;
+          const colors = [];
+          const cc = new THREE.Color(pick(leafCols));
+          for (let k = 0; k < pos.count; k++) {
+            const px = pos.getX(k), py = pos.getY(k);
+            pos.setZ(k, -Math.abs(px) * 0.35 - py * py * 0.25);
+            colors.push(cc.r, cc.g, cc.b);
+          }
+          lg.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+          lg.computeVertexNormals();
+          lg.scale(R(0.85, 1.15), R(0.85, 1.2), 1);
+          lg.rotateX(R(0.7, 1.25));
+          lg.rotateY(ang + Math.PI / 2);
+          lg.translate(Math.cos(ang) * out, 0.38 + len * 0.9, -Math.sin(ang) * out);
+          leafGeos.push(lg);
+        }
+        const sm = new THREE.Mesh(mergeGeometries(stemGeos, false), M.stem);
+        const lm = new THREE.Mesh(mergeGeometries(leafGeos, false), M.leaf);
+        sm.castShadow = lm.castShadow = true;
+        g.add(sm, lm);
+        scene.add(g);
+      }
+
+      /* ── House Shell (12 × 12 m, 4 rooms) ── */
+      function addWinTrim(cx, cy, cz, w, h, alongX) {
+        const g = new THREE.Group();
+        g.position.set(cx, cy, cz);
+        if (!alongX) g.rotation.y = Math.PI / 2;
+        box(w + 0.14, 0.08, 0.26, M.trim, 0, h / 2 + 0.03, 0, g);
+        box(w + 0.24, 0.06, 0.28, M.trim, 0, -h / 2 - 0.03, 0, g);
+        box(0.08, h + 0.12, 0.26, M.trim, -w / 2 - 0.03, 0, 0, g);
+        box(0.08, h + 0.12, 0.26, M.trim, w / 2 + 0.03, 0, 0, g);
+        // glass + mullions
+        const gl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), M.glass);
+        g.add(gl);
+        box(0.04, h, 0.06, M.trim, 0, 0, 0, g);
+        box(w, 0.04, 0.06, M.trim, 0, h * 0.18, 0, g);
+        scene.add(g);
+      }
+
+      // Outer walls with real window/door openings
+      // Front wall (z = 11.9): office win (4.45, w1.8, 1–2.6), FRONT DOOR (8.0, w1.1, 0–2.3), living win (10.5, w1.5, 1–2.6)
+      function frontSeg(x1, x2, y1, y2, inMat) {
+        const w = x2 - x1, h = y2 - y1, cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+        box(w, h, 0.12, M.siding, cx, cy, 11.94);
+        box(w, h, 0.08, inMat, cx, cy, 11.84);
+      }
+      frontSeg(0, 3.55, 0, 3, M.wallOffice);
+      frontSeg(3.55, 5.35, 0, 1, M.wallOffice);
+      frontSeg(3.55, 5.35, 2.6, 3, M.wallOffice);
+      frontSeg(5.35, 6, 0, 3, M.wallOffice);
+      frontSeg(6, 7.45, 0, 3, M.wallLiving);
+      frontSeg(7.45, 8.55, 2.3, 3, M.wallLiving);
+      frontSeg(8.55, 9.75, 0, 3, M.wallLiving);
+      frontSeg(9.75, 11.25, 0, 1, M.wallLiving);
+      frontSeg(9.75, 11.25, 2.6, 3, M.wallLiving);
+      frontSeg(11.25, 12, 0, 3, M.wallLiving);
+      addWinTrim(4.45, 1.8, 11.9, 1.8, 1.6, true);
+      addWinTrim(10.5, 1.8, 11.9, 1.5, 1.6, true);
+
+      // Back wall (z = 0.1)
+      function backSeg(x1, x2, y1, y2, inMat) {
+        const w = x2 - x1, h = y2 - y1, cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+        box(w, h, 0.12, M.siding, cx, cy, 0.06);
+        box(w, h, 0.08, inMat, cx, cy, 0.16);
+      }
+      backSeg(0, 1.15, 0, 3, M.wallBath);
+      backSeg(1.15, 2.95, 0, 1.17, M.wallBath);
+      backSeg(1.15, 2.95, 2.72, 3, M.wallBath);
+      backSeg(2.95, 6, 0, 3, M.wallBath);
+      backSeg(6, 7.7, 0, 3, M.wallBed);
+      backSeg(7.7, 9.7, 0, 1.15, M.wallBed);
+      backSeg(7.7, 9.7, 2.75, 3, M.wallBed);
+      backSeg(9.7, 12, 0, 3, M.wallBed);
+      addWinTrim(2.05, 1.945, 0.1, 1.8, 1.55, true);
+      addWinTrim(8.7, 1.95, 0.1, 2.0, 1.6, true);
+
+      // Left wall (x = 0.1)
+      box(0.12, 3, 6, M.siding, 0.06, 1.5, 3);
+      box(0.08, 3, 6, M.wallBath, 0.16, 1.5, 3);
+      box(0.12, 3, 1.35, M.siding, 0.06, 1.5, 6.675); box(0.08, 3, 1.35, M.wallOffice, 0.16, 1.5, 6.675);
+      box(0.12, 1.15, 2, M.siding, 0.06, 0.575, 8.35); box(0.08, 1.15, 2, M.wallOffice, 0.16, 0.575, 8.35);
+      box(0.12, 0.25, 2, M.siding, 0.06, 2.875, 8.35); box(0.08, 0.25, 2, M.wallOffice, 0.16, 2.875, 8.35);
+      box(0.12, 3, 2.65, M.siding, 0.06, 1.5, 10.675); box(0.08, 3, 2.65, M.wallOffice, 0.16, 1.5, 10.675);
+      addWinTrim(0.1, 1.95, 8.35, 2.0, 1.6, false);
+
+      // Right wall (x = 11.9)
+      box(0.12, 3, 6, M.siding, 11.94, 1.5, 3);
+      box(0.08, 3, 6, M.wallBed, 11.84, 1.5, 3);
+      box(0.12, 3, 1.9, M.siding, 11.94, 1.5, 6.95); box(0.08, 3, 1.9, M.wallLiving, 11.84, 1.5, 6.95);
+      box(0.12, 0.9, 2.2, M.siding, 11.94, 0.45, 9); box(0.08, 0.9, 2.2, M.wallLiving, 11.84, 0.45, 9);
+      box(0.12, 0.4, 2.2, M.siding, 11.94, 2.8, 9); box(0.08, 0.4, 2.2, M.wallLiving, 11.84, 2.8, 9);
+      box(0.12, 3, 1.9, M.siding, 11.94, 1.5, 11.05); box(0.08, 3, 1.9, M.wallLiving, 11.84, 1.5, 11.05);
+      addWinTrim(11.9, 1.75, 9, 2.2, 1.7, false);
+
+      // Interior walls with doorways (w 1.2, h 2.3)
+      // x = 6 wall (bath ↔ bed doorway at z=3, office ↔ living doorway at z=9)
+      box(0.16, 3, 2.2, M.wallBath, 6, 1.5, 1.3);
+      box(0.16, 0.7, 1.2, M.cap, 6, 2.65, 3);
+      box(0.16, 3, 2.4, M.wallBath, 6, 1.5, 4.8);
+      box(0.16, 3, 2.4, M.wallOffice, 6, 1.5, 7.2);
+      box(0.16, 0.7, 1.2, M.cap, 6, 2.65, 9);
+      box(0.16, 3, 2.2, M.wallLiving, 6, 1.5, 10.7);
+
+      // z = 6 wall (office ↔ bath doorway at x=3; living/bed solid)
+      box(2.2, 3, 0.16, M.wallOffice, 1.3, 1.5, 6);
+      box(1.2, 0.7, 0.16, M.cap, 3, 2.65, 6);
+      box(2.4, 3, 0.16, M.wallOffice, 4.8, 1.5, 6);
+      box(5.8, 3, 0.16, M.wallLiving, 8.9, 1.5, 6);
+
+      // Floors
+      function floorPlane(x, z, mat) {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), mat);
+        m.rotation.x = -Math.PI / 2;
+        m.position.set(x, 0.002, z);
+        m.receiveShadow = true;
+        scene.add(m);
+      }
+      floorPlane(3, 3, M.floorTile);
+      floorPlane(9, 3, M.floorOak);
+      floorPlane(3, 9, M.floorWalnut);
+      floorPlane(9, 9, M.floorWalnut);
+
+      // Foundation, ceiling slab, dark architectural corner trims
+      box(12.3, 0.36, 12.3, M.foundation, 6, -0.18, 6);
+      box(12, 0.1, 12, M.ceiling, 6, 3.05, 6);
+      [[0.02, 0.02], [11.98, 0.02], [0.02, 11.98], [11.98, 11.98]].forEach(([cx, cz]) => {
+        box(0.22, 3.12, 0.22, M.trim, cx, 1.55, cz);
+      });
+
+      // ── HERO ARCHITECTURAL STANDING SEAM GABLE ROOF ──
+      const slopeLen = Math.hypot(6.65, 2.85);
+      const tilt = Math.atan2(2.85, 6.65);
+      const frontRoof = box(13.1, 0.18, slopeLen, M.roof, 6, 3.1 + 1.42, 6 + 3.3, scene);
+      frontRoof.rotation.x = tilt;
+      const backRoof = box(13.1, 0.18, slopeLen, M.roof, 6, 3.1 + 1.42, 6 - 3.3, scene);
+      backRoof.rotation.x = -tilt;
+      // Metallic copper/bronze ridge cap + fascia boards (signature roofing craft highlight)
+      box(13.18, 0.2, 0.26, M.copper, 6, 5.95, 6);
+      box(13.16, 0.24, 0.1, M.trim, 6, 3.06, 12.66);
+      box(13.16, 0.24, 0.1, M.trim, 6, 3.06, -0.66);
+      box(13.16, 0.05, 0.12, M.copper, 6, 3.19, 12.67);
+      // Gable triangles
+      const gableShape = new THREE.Shape();
+      gableShape.moveTo(-6, 0); gableShape.lineTo(6, 0); gableShape.lineTo(0, 2.82); gableShape.closePath();
+      const gGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 0.22, bevelEnabled: false });
+      gGeo.rotateY(Math.PI / 2);
+      const gLeft = new THREE.Mesh(gGeo, M.siding);
+      gLeft.position.set(0, 3.08, 6); gLeft.castShadow = true; gLeft.receiveShadow = true; scene.add(gLeft);
+      const gRight = new THREE.Mesh(gGeo, M.siding);
+      gRight.position.set(11.78, 3.08, 6); gRight.castShadow = true; gRight.receiveShadow = true; scene.add(gRight);
+      // Glowing architectural attic round window on right gable
+      const atticDisc = new THREE.Mesh(new THREE.CircleGeometry(0.45, 28), M.winGlow);
+      atticDisc.rotation.y = Math.PI / 2; atticDisc.position.set(12.02, 4.18, 6); scene.add(atticDisc);
+      const atticRing = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.05, 10, 28), M.trim);
+      atticRing.rotation.y = Math.PI / 2; atticRing.position.set(12.02, 4.18, 6); scene.add(atticRing);
+
+      // Front Architectural Dormer accent (elevates exterior hero silhouette)
+      box(2.1, 1.1, 1.8, M.siding, 4.45, 4.1, 9.75);
+      box(2.4, 0.14, 2.2, M.roof, 4.45, 4.72, 9.8);
+      box(2.44, 0.06, 0.12, M.copper, 4.45, 4.72, 10.92);
+      const dormWin = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.72), M.winGlow);
+      dormWin.position.set(4.45, 4.12, 10.678); scene.add(dormWin);
+      box(1.08, 0.84, 0.06, M.trim, 4.45, 4.12, 10.64);
+
+      // Brick chimney with copper flashing & cap
+      box(0.84, 2.7, 0.84, M.brick, 3.1, 5.7, 3.5);
+      box(1.0, 0.14, 1.0, M.copper, 3.1, 7.05, 3.5);
+      box(0.94, 0.25, 0.94, M.copper, 3.1, 4.65, 3.5); // base flashing collar
+
+      // Front Door (swings inward on scroll)
+      const doorHinge = new THREE.Group();
+      doorHinge.position.set(7.45, 0, 11.9);
+      rbox(1.08, 2.27, 0.07, 0.02, M.doorWood, 0.54, 1.135, 0, doorHinge);
+      box(0.46, 0.82, 0.08, M.winGlow, 0.54, 1.62, 0, doorHinge);
+      const knobOut = new THREE.Mesh(new THREE.SphereGeometry(0.04, 14, 12), M.brass);
+      knobOut.position.set(0.92, 1.05, 0.06); doorHinge.add(knobOut);
+      const knobIn = knobOut.clone(); knobIn.position.z = -0.06; doorHinge.add(knobIn);
+      // Door frame trim
+      box(1.26, 0.09, 0.26, M.trim, 8.0, 2.32, 11.9);
+      box(0.09, 2.32, 0.26, M.trim, 7.42, 1.16, 11.9);
+      box(0.09, 2.32, 0.26, M.trim, 8.58, 1.16, 11.9);
+      scene.add(doorHinge);
+
+      // Porch + warm soffit architectural lighting
+      box(3.1, 0.36, 1.7, M.stone, 8, -0.18, 12.75);
+      box(3.1, 0.18, 0.55, M.stone, 8, -0.27, 13.85);
+      box(2.7, 0.12, 1.4, M.trim, 8, 2.66, 12.55);
+      box(2.74, 0.04, 1.44, M.copper, 8, 2.74, 12.55);
+      box(0.1, 2.6, 0.1, M.trim, 6.85, 1.3, 13.15);
+      box(0.1, 2.6, 0.1, M.trim, 9.15, 1.3, 13.15);
+      const porchBulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), M.glowS);
+      porchBulb.position.set(8, 2.52, 12.45); scene.add(porchBulb);
+      addPoint(8, 2.4, 12.8, 0xffc682, 3.0, 7.5);
+      // Architectural soffit uplights across front facade
+      [2.2, 5.8, 10.6].forEach(sx => {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), M.glowS);
+        b.position.set(sx, 2.94, 12.35); scene.add(b);
+        addPoint(sx, 2.7, 12.5, 0xffc682, 1.8, 5.5);
+      });
+
+      /* ── Room 1: Living / About & Craft (x 6–12, z 6–12) ── */
+      const livRug = new THREE.Mesh(new THREE.CircleGeometry(1.75, 42), new THREE.MeshStandardMaterial({ map: texRugLiving, roughness: 1 }));
+      livRug.rotation.x = -Math.PI / 2; livRug.position.set(9, 0.012, 8.9); livRug.receiveShadow = true; scene.add(livRug);
+      // Coffee table w/ bronze rim
+      const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.68, 0.3, 30), M.walnut);
+      drum.position.set(9, 0.15, 8.9); drum.castShadow = true; drum.receiveShadow = true; scene.add(drum);
+      const cTop = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.84, 0.04, 32), M.coffeeGlass);
+      cTop.position.set(9, 0.32, 8.9); scene.add(cTop);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.018, 12, 48), M.copper);
+      rim.rotation.x = Math.PI / 2; rim.position.set(9, 0.34, 8.9); scene.add(rim);
+      // Architectural miniature roof shingle sample displayed on table
+      box(0.38, 0.03, 0.28, M.roof, 8.85, 0.36, 8.85);
+      box(0.3, 0.04, 0.2, M.cream, 9.25, 0.36, 9.05);
+
+      // Two cognac leather armchairs
+      function armchair(x, z, ry) {
+        const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry;
+        rbox(0.88, 0.24, 0.8, 0.09, M.leather, 0, 0.35, 0, g);
+        const bk = rbox(0.88, 0.74, 0.22, 0.1, M.leather, 0, 0.72, -0.32, g);
+        bk.rotation.x = -0.14;
+        rbox(0.18, 0.44, 0.78, 0.06, M.leather, -0.4, 0.45, 0, g);
+        rbox(0.18, 0.44, 0.78, 0.06, M.leather, 0.4, 0.45, 0, g);
+        [[-0.36, -0.3], [0.36, -0.3], [-0.36, 0.3], [0.36, 0.3]].forEach(([lx, lz]) => {
+          box(0.05, 0.24, 0.05, M.walnut, lx, 0.12, lz, g);
+        });
+        scene.add(g);
+      }
+      armchair(7.35, 8.25, Math.atan2(9 - 7.35, 8.9 - 8.25));
+      armchair(10.45, 9.55, Math.atan2(9 - 10.45, 8.9 - 9.55));
+
+      // Media/Display console & architectural art wall
+      box(2.4, 0.56, 0.46, M.walnut, 9, 0.28, 6.36);
+      framed(9, 1.85, 6.08, 0, 1.32, 0.92, texArtHorizon);
+      // Warm architectural bronze vertical light bars
+      box(0.04, 2.2, 0.04, M.glowS, 6.65, 1.65, 6.14);
+      box(0.04, 2.2, 0.04, M.glowS, 11.35, 1.65, 6.14);
+      globeLamp(7.0, 0.52, 7.15, 3.8, 6);
+      box(0.42, 0.52, 0.42, M.walnut, 7.0, 0.26, 7.15);
+      // Paper lantern pendant
+      const pCord = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.72, 8), M.dark);
+      pCord.position.set(9, 2.68, 8.9); scene.add(pCord);
+      const pendant = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 18), M.paperLamp);
+      pendant.scale.y = 0.82; pendant.position.set(9, 2.32, 8.9); scene.add(pendant);
+      addPoint(9, 2.28, 8.9, 0xffd09a, 6.2, 10, true);
+      addPlant(11.3, 0, 6.8, 1.0, M.potBlk, false);
+      addPlant(6.75, 0, 11.15, 0.88, M.potTer, true);
+
+      /* ── Room 2: Design Studio / Projects (x 0–6, z 6–12) ── */
+      const offRug = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 3.7), new THREE.MeshStandardMaterial({ map: texRugOffice, roughness: 1 }));
+      offRug.rotation.x = -Math.PI / 2; offRug.position.set(3.35, 0.012, 8.8); offRug.receiveShadow = true; scene.add(offRug);
+      bookcase(1.25, 2.25, 0.38, 5, 2.2, 11.65, Math.PI);
+      bookcase(0.95, 2.1, 0.38, 4, 0.42, 6.6, Math.PI / 2);
+      // Clock + Credenza
+      const clk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.04, 24), new THREE.MeshStandardMaterial({ map: texClock, roughness: 0.6 }));
+      clk.rotation.z = Math.PI / 2; clk.position.set(0.22, 2.65, 10.45); scene.add(clk);
+      box(0.5, 0.72, 2.1, M.walnut, 0.47, 0.36, 8.35);
+      // Drafting desk
+      box(1.05, 0.05, 2.2, M.walnut, 3.2, 0.755, 8.8);
+      box(0.95, 0.72, 0.5, M.walnut, 3.2, 0.36, 8.0);
+      box(0.05, 0.72, 0.05, M.metal, 2.8, 0.36, 9.75);
+      box(0.05, 0.72, 0.05, M.metal, 3.6, 0.36, 9.75);
+      // Monitor
+      box(0.04, 0.38, 0.64, M.dark, 2.9, 1.06, 9.3);
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.33), M.screen);
+      scr.rotation.y = Math.PI / 2; scr.position.set(2.922, 1.06, 9.3); scene.add(scr);
+      box(0.18, 0.14, 0.12, M.metal, 2.88, 0.85, 9.3);
+      globeLamp(2.9, 0.78, 9.72, 2.6, 6);
+      // Office chair
+      rbox(0.54, 0.1, 0.52, 0.03, M.leather, 4.18, 0.5, 9.0);
+      rbox(0.1, 0.62, 0.5, 0.03, M.leather, 4.44, 0.82, 9.0);
+      box(0.06, 0.45, 0.06, M.metal, 4.18, 0.23, 9.0);
+      // Desk ceiling pendant
+      const oLamp = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.22, 20, 1, true), M.brass);
+      oLamp.position.set(3.0, 2.48, 8.8); scene.add(oLamp);
+      addPoint(3.0, 2.38, 8.8, 0xffd2a0, 4.2, 9, true);
+      addPlant(1.0, 0, 9.95, 1.0, M.potTer, true);
+      addPlant(5.0, 0, 7.25, 0.85, M.potBlk, false);
+
+      // 5 Interactive Hover-Liftable Project Prints on the Drafting Desk
+      const printDefs = [
+        [0.02, 0.17, 0.26], [0.32, -0.10, -0.08], [0.59, 0.15, 0.12], [0.83, -0.18, -0.22], [0.92, 0.23, 0.06]
+      ];
+      const prints = printDefs.map(([lx, lz, rot], i) => {
+        const g = new THREE.Group();
+        const basePos = new THREE.Vector3(3.2 + lz, 0.783 + i * 0.0028, 8.65 - lx);
+        g.position.copy(basePos);
+        g.rotation.y = rot;
+        const m = new THREE.Mesh(
+          new THREE.BoxGeometry(0.25, 0.004, 0.31),
+          [M.cream, M.cream, new THREE.MeshStandardMaterial({ map: texPrints[i], roughness: 0.72 }), M.cream, M.cream, M.cream]
+        );
+        m.castShadow = true; m.receiveShadow = true;
+        m.userData.printIndex = i;
+        g.add(m);
+        scene.add(g);
+        return { group: g, mesh: m, basePos, baseRot: rot, lift: 0, target: 0 };
+      });
+
+      /* ── Room 3: Materials Lab / Process (x 0–6, z 0–6) ── */
+      // Display island table with physical 3D roofing material sample boards
+      box(2.0, 0.78, 0.92, M.walnut, 1.85, 0.39, 2.35);
+      box(2.1, 0.05, 1.0, M.slate, 1.85, 0.8, 2.35);
+      // Sample board 1: Standing seam metal
+      const sb1 = box(0.46, 0.04, 0.62, M.roof, 1.25, 0.96, 2.35);
+      sb1.rotation.x = 0.45;
+      // Sample board 2: Copper trim sample
+      const sb2 = box(0.42, 0.03, 0.56, M.copper, 1.85, 0.95, 2.35);
+      sb2.rotation.x = 0.45;
+      // Sample board 3: Architectural stone-slate sample
+      const sb3 = box(0.46, 0.04, 0.62, M.dark, 2.45, 0.96, 2.35);
+      sb3.rotation.x = 0.45;
+
+      // Floating shelves & architectural art
+      box(0.26, 0.04, 1.5, M.walnut, 0.34, 2.05, 2.0);
+      box(0.26, 0.04, 1.5, M.walnut, 0.34, 1.55, 2.0);
+      framed(0.22, 2.15, 3.8, Math.PI / 2, 0.56, 0.72, texArtArch);
+      // Backlit mirror & twin vanity counter (visual warmth)
+      box(1.42, 1.07, 0.03, M.glowS, 4.6, 1.85, 0.22);
+      box(1.3, 0.95, 0.04, M.mirror, 4.6, 1.85, 0.24);
+      box(1.85, 0.82, 0.56, M.walnut, 4.6, 0.41, 0.5);
+      box(1.92, 0.05, 0.62, M.dark, 4.6, 0.84, 0.5);
+      addPoint(4.6, 1.92, 0.82, 0xffc682, 4.6, 6.8, true);
+      addPoint(3.0, 2.75, 3.0, 0xffd7a8, 4.8, 8.5, false);
+      addPlant(0.7, 0, 5.25, 0.9, M.potBlk, false);
+      addPlant(5.2, 0, 5.2, 0.76, M.potTer, true);
+
+      /* ── Room 4: Consultation Lounge / Estimate (x 6–12, z 0–6) ── */
+      const bedRug = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 3.9), new THREE.MeshStandardMaterial({ map: texRugBed, roughness: 1 }));
+      bedRug.rotation.x = -Math.PI / 2; bedRug.position.set(10.05, 0.012, 2.75); bedRug.receiveShadow = true; scene.add(bedRug);
+      // Luxury suite bed / lounge platform
+      box(0.12, 1.08, 2.2, M.walnut, 11.72, 0.54, 2.75);
+      box(2.25, 0.3, 2.08, M.walnut, 10.6, 0.15, 2.75);
+      rbox(2.1, 0.24, 1.92, 0.05, M.sheet, 10.58, 0.42, 2.75);
+      rbox(1.48, 0.1, 2.02, 0.04, M.duvet, 10.22, 0.54, 2.75);
+      rbox(0.42, 0.16, 0.78, 0.06, M.cream, 11.35, 0.62, 2.28);
+      rbox(0.42, 0.16, 0.78, 0.06, M.cream, 11.35, 0.62, 3.22);
+      // Walnut bench + nightstands + globe lamps
+      box(0.44, 0.42, 1.7, M.walnut, 9.08, 0.21, 2.75);
+      box(0.5, 0.56, 0.46, M.walnut, 11.55, 0.28, 1.22);
+      box(0.5, 0.56, 0.46, M.walnut, 11.55, 0.28, 4.3);
+      globeLamp(11.55, 0.56, 1.22, 4.8, 6.5);
+      globeLamp(11.55, 0.56, 4.3, 0, 0);
+      framed(11.82, 2.2, 3.85, -Math.PI / 2, 0.72, 0.94, texArtHorizon);
+      framed(11.82, 2.15, 1.05, -Math.PI / 2, 0.48, 0.62, texArtArch);
+      // Wardrobe & glowing bronze accent bar
+      box(1.3, 2.35, 0.62, M.walnut, 6.95, 1.175, 0.53);
+      box(1.25, 0.025, 0.025, M.glowS, 6.95, 2.66, 0.24);
+      const bPend = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 16), M.paperLamp);
+      bPend.position.set(9, 2.35, 2.9); scene.add(bPend);
+      addPoint(9, 2.32, 2.9, 0xffd09a, 4.4, 8, false);
+      addPlant(9.45, 0, 0.78, 0.95, M.potTer, false);
+
+      /* ── Street, Walkway, Landscaping & Neighbor Homes ── */
+      const lawn = new THREE.Mesh(new THREE.CircleGeometry(165, 48), M.grass);
+      lawn.rotation.x = -Math.PI / 2; lawn.position.y = -0.36; lawn.receiveShadow = true; scene.add(lawn);
+      box(360, 0.04, 5.4, M.asphalt, 6, -0.34, 24.9);
+      for (let x = -40; x <= 60; x += 4) box(1.8, 0.05, 0.14, M.cream, x, -0.33, 24.9);
+      box(360, 0.08, 1.8, M.concrete, 6, -0.32, 21.3);
+      box(360, 0.08, 1.8, M.concrete, 6, -0.32, 28.5);
+
+      // Limestone flagstone garden path from gate to porch
+      for (let k = 0; k < 8; k++) {
+        rbox(1.05, 0.06, 0.56, 0.02, M.stone, 8, -0.33, 14.4 + k * 0.72);
+      }
+      // Low architectural bronze-and-cedar yard fence piers
+      for (let x = -10; x <= 22; x += 0.36) {
+        if (x > 6.8 && x < 9.2) continue;
+        box(0.1, 0.86, 0.05, M.walnut, x, 0.08, 19.6);
+      }
+      box(16.8, 0.08, 0.08, M.trim, -1.6, 0.52, 19.6);
+      box(12.8, 0.08, 0.08, M.trim, 15.6, 0.52, 19.6);
+      box(0.26, 1.24, 0.26, M.stone, 6.8, 0.24, 19.6);
+      box(0.26, 1.24, 0.26, M.stone, 9.2, 0.24, 19.6);
+      box(0.32, 0.08, 0.32, M.copper, 6.8, 0.9, 19.6);
+      box(0.32, 0.08, 0.32, M.copper, 9.2, 0.9, 19.6);
+
+      // Architectural path bollard lanterns
+      [[7.1, 15.3], [8.9, 15.3], [7.1, 17.7], [8.9, 17.7]].forEach(([px, pz]) => {
+        box(0.08, 0.62, 0.08, M.trim, px, -0.05, pz);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), M.glow);
+        cap.position.set(px, 0.3, pz); scene.add(cap);
+        addPoint(px, 0.35, pz, 0xffc682, 1.4, 4.2);
+      });
+
+      // Street lamp
+      box(0.14, 4.6, 0.14, M.trim, 20.4, 1.94, 21.2);
+      box(1.4, 0.1, 0.12, M.trim, 19.7, 4.2, 21.2);
+      const sBulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), M.glow);
+      sBulb.position.set(19.1, 4.05, 21.2); scene.add(sBulb);
+      addPoint(19.1, 3.9, 21.2, 0xffc98a, 12, 18);
+
+      // Sculptural Texas trees
+      const canopyMat1 = new THREE.MeshStandardMaterial({ color: 0x2a452e, roughness: 0.85, envMapIntensity: 0.08 });
+      const canopyMat2 = new THREE.MeshStandardMaterial({ color: 0x355338, roughness: 0.82, envMapIntensity: 0.08 });
+      [[-4.4, 15.2], [17.2, 10.6], [-4.2, -2.5], [16.5, -2.0], [-9, 30.5], [27, 30.5]].forEach(([tx, tz]) => {
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 2.8, 8), M.stem);
+        trunk.position.set(tx, 1.0, tz); trunk.castShadow = true; scene.add(trunk);
+        for (let b = 0; b < 4; b++) {
+          const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(R(1.4, 2.1), 0), b % 2 ? canopyMat1 : canopyMat2);
+          blob.position.set(tx + R(-1.1, 1.1), R(2.6, 4.2), tz + R(-1.1, 1.1));
+          blob.castShadow = true; scene.add(blob);
+        }
+      });
+
+      // Muted neighboring homes for realistic DFW street context
+      [[-21, 5, 0x383e48], [32, 4, 0x45413b], [-40, 3, 0x3a3e3c], [50, 6, 0x393c44]].forEach(([nx, nz, nc]) => {
+        const nm = new THREE.MeshStandardMaterial({ color: nc, roughness: 0.88, envMapIntensity: 0.1 });
+        box(10, 4.2, 10, nm, nx, 1.74, nz);
+        const nr = box(10.8, 0.25, 11.2, M.dark, nx, 4.2, nz);
+        nr.rotation.x = 0.05;
+        for (let wx = -2.6; wx <= 2.6; wx += 2.6) {
+          const wm = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.25), rnd() < 0.65 ? M.winGlow : M.dark);
+          wm.position.set(nx + wx, 2.1, nz + 5.02); scene.add(wm);
+        }
+      });
+
+      /* ── Global Lighting ── */
+      scene.add(new THREE.HemisphereLight(0x889bc2, 0x26211a, 0.92));
+      const moon = new THREE.DirectionalLight(0xc8d4ee, 1.25);
+      moon.position.set(-22, 34, 34);
+      moon.target.position.set(6, 0, 10);
+      moon.castShadow = true;
+      moon.shadow.mapSize.set(1024, 1024);
+      moon.shadow.camera.left = -28; moon.shadow.camera.right = 28;
+      moon.shadow.camera.top = 28; moon.shadow.camera.bottom = -28;
+      moon.shadow.camera.near = 5; moon.shadow.camera.far = 120;
+      moon.shadow.bias = -0.0005; moon.shadow.normalBias = 0.04;
+      scene.add(moon, moon.target);
+
+      allLights.forEach(l => { l.intensity *= 1.3; });
+
+      /* ── 3D Hotspot Markers (clean subtle dot, zero numbers) ── */
+      const markerDefs = [
+        { sec: 0, pos: new THREE.Vector3(9.0, 0.56, 8.85), label: 'Standing seam sample', c: '#f0c492' },
+        { sec: 0, pos: new THREE.Vector3(9.0, 2.32, 8.9), label: 'Architectural lighting', c: '#f0c492' },
+        { sec: 1, pos: new THREE.Vector3(3.25, 0.85, 8.55), label: 'Hover project specs', c: '#a8d5ba' },
+        { sec: 1, pos: new THREE.Vector3(0.5, 0.8, 8.35), label: 'Material archive', c: '#a8d5ba' },
+        { sec: 2, pos: new THREE.Vector3(1.85, 1.0, 2.35), label: 'Metal & slate samples', c: '#f0c092' },
+        { sec: 2, pos: new THREE.Vector3(4.6, 1.85, 0.35), label: 'Finish selection wall', c: '#f0c092' }
+      ];
+      markerDefs.forEach(m => {
+        const el = document.createElement('div');
+        el.className = 'mk';
+        el.style.setProperty('--c', m.c);
+        el.innerHTML = `<b aria-hidden="true"></b><span>${m.label}</span>`;
+        marksEl.appendChild(el);
+        m.el = el;
+      });
+
+      /* ── Camera Spline Walkthrough (elevated roof reveal → front door → rooms) ── */
+      const keyframes = [
+        [0.000, [19.8, 3.8, 32.2], [4.6, 3.6, 7.6], 36],   // Hero: showcases sculpted standing seam roof + ridge cap
+        [0.070, [16.4, 4.6, 25.0], [6.2, 4.1, 8.8], 38],   // Smooth sweep inspecting roof slope, dormer & copper chimney flashing
+        [0.135, [9.7, 1.85, 21.4], [8.1, 1.85, 12.0], 45], // At the stone gate piers facing the porch
+        [0.185, [8.1, 1.64, 14.6], [8.05, 1.56, 11.0], 50],// Walking up limestone pavers as bronze door swings open
+        [0.215, [8.05, 1.6, 11.35], [8.6, 1.45, 8.2], 56], // Stepping inside
+        [0.255, [10.85, 1.7, 11.25], [7.9, 1.2, 6.9], 56], // Living / About wide
+        [0.330, [10.5, 1.72, 10.3], [8.2, 0.9, 7.0], 54],  // Living closer
+        [0.385, [7.45, 1.6, 9.1], [4.6, 1.4, 9.0], 56],    // To Studio doorway
+        [0.415, [5.5, 1.6, 9.0], [3.0, 1.2, 8.6], 56],     // Through doorway
+        [0.455, [5.35, 1.7, 9.75], [1.4, 1.0, 8.4], 56],   // Studio wide
+        [0.530, [4.45, 2.02, 9.0], [3.12, 0.8, 8.68], 50], // Looking down at hoverable project prints
+        [0.585, [3.2, 1.6, 7.05], [3.0, 1.4, 4.0], 56],    // To Materials Lab doorway
+        [0.615, [3.0, 1.6, 5.45], [2.8, 1.2, 2.0], 56],    // Through doorway
+        [0.655, [2.15, 1.65, 5.35], [3.9, 1.15, 1.2], 56], // Materials Lab wide
+        [0.730, [1.85, 1.55, 4.45], [3.1, 0.9, 1.85], 52], // Closer on sample boards
+        [0.790, [4.9, 1.6, 3.0], [8.0, 1.4, 3.0], 56],     // To Lounge doorway
+        [0.820, [6.6, 1.6, 3.0], [9.5, 1.2, 2.8], 56],     // Through doorway
+        [0.865, [6.9, 1.75, 4.95], [10.3, 0.9, 2.6], 56],  // Lounge / Contact wide
+        [1.000, [7.25, 1.82, 5.45], [10.2, 0.9, 2.7], 54]  // Hold for Estimate Form
+      ];
+      const posCurve = new THREE.CatmullRomCurve3(keyframes.map(k => new THREE.Vector3(...k[1])), false, 'centripetal', 0.5);
+      const lookCurve = new THREE.CatmullRomCurve3(keyframes.map(k => new THREE.Vector3(...k[2])), false, 'centripetal', 0.5);
+
+      /* ── Responsive Camera Adaptation (tracewood Step 10) ── */
+      function applyResize() {
+        const w = window.innerWidth, h = window.innerHeight;
+        const aspect = w / h;
+        const dprNow = Math.min(window.devicePixelRatio || 1, 1.5);
+        renderer.setPixelRatio(dprNow);
+        renderer.setSize(w, h);
+        composer.setPixelRatio(dprNow);
+        composer.setSize(w, h);
+        camera.aspect = aspect;
+        if (aspect < 1) {
+          camera.setViewOffset(w, h * 1.42, 0, h * 0.42, w, h);
+        } else {
+          camera.clearViewOffset();
+        }
+        // Cover-fit sky texture
+        if (aspect > 1) {
+          texSky.repeat.set(1, 1 / aspect);
+          texSky.offset.set(0, (1 - 1 / aspect) / 2);
+        } else {
+          texSky.repeat.set(aspect, 1);
+          texSky.offset.set((1 - aspect) / 2, 0);
+        }
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', applyResize);
+      applyResize();
+
+      /* ── Pointer & Raycast Print Hover ── */
+      const mouse = { x: 0, y: 0, tx: 0, ty: 0, ndc: new THREE.Vector2(-10, -10), dirty: false };
+      window.addEventListener('pointermove', e => {
+        mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.ty = -(e.clientY / window.innerHeight) * 2 + 1;
+        mouse.ndc.set(mouse.tx, mouse.ty);
+        mouse.dirty = true;
+      }, { passive: true });
+      const raycaster = new THREE.Raycaster();
+      const workRows = [...workListEl.querySelectorAll('.stage-item')];
+      let rowHover = -1;
+      let hitIdx = -1;
+      workRows.forEach((r, i) => {
+        r.addEventListener('mouseenter', () => { rowHover = i; });
+        r.addEventListener('mouseleave', () => { if (rowHover === i) rowHover = -1; });
+      });
+
+      /* ── Scroll Engine hook for 3D scene (driven by masterTick) ── */
+      let lastFov = -1;
+      let firstFrame = true;
+      const tmpPos = new THREE.Vector3();
+      const tmpLook = new THREE.Vector3();
+      const tmpRight = new THREE.Vector3();
+      const tmpUp = new THREE.Vector3();
+      const tmpProj = new THREE.Vector3();
+
+      function sampleCamera(p) {
+        let i = 0;
+        while (i < keyframes.length - 2 && p > keyframes[i + 1][0]) i++;
+        const p0 = keyframes[i][0], p1 = keyframes[i + 1][0];
+        const u = clamp((p - p0) / (p1 - p0), 0, 1);
+        const t = (i + u) / (keyframes.length - 1);
+        posCurve.getPoint(t, tmpPos);
+        lookCurve.getPoint(t, tmpLook);
+        const su = u * u * (3 - 2 * u);
+        const baseFov = keyframes[i][3] + (keyframes[i + 1][3] - keyframes[i][3]) * su;
+        const aspect = window.innerWidth / window.innerHeight;
+        const tanHalf = Math.tan(THREE.MathUtils.degToRad(baseFov) / 2) * Math.max(1, 1.455 / aspect);
+        const nextFov = Math.min(85, THREE.MathUtils.radToDeg(2 * Math.atan(tanHalf)));
+        if (Math.abs(nextFov - lastFov) > 0.015) {
+          camera.fov = nextFov;
+          camera.updateProjectionMatrix();
+          lastFov = nextFov;
+        }
+      }
+
+      scrollState.onFrame = function render3D(now, dt, pS, pastWalk) {
+        if (!pastWalk) {
+          sampleCamera(pS);
+          if (!reducedMotion) {
+            const sec = now * 0.001;
+            const mEase = 1 - Math.exp(-dt * 5.5);
+            tmpPos.x += Math.sin(sec * 0.53) * 0.014;
+            tmpPos.y += Math.sin(sec * 0.81) * 0.008;
+            tmpPos.z += Math.cos(sec * 0.47) * 0.012;
+            mouse.x += (mouse.tx - mouse.x) * mEase;
+            mouse.y += (mouse.ty - mouse.y) * mEase;
+            const dist = tmpPos.distanceTo(tmpLook);
+            tmpRight.subVectors(tmpLook, tmpPos).normalize().cross(camera.up).normalize();
+            tmpUp.copy(camera.up);
+            tmpLook.addScaledVector(tmpRight, mouse.x * dist * 0.028);
+            tmpLook.addScaledVector(tmpUp, mouse.y * dist * 0.016);
+          }
+          camera.position.copy(tmpPos);
+          camera.lookAt(tmpLook);
+
+          // Front door opens smoothly as camera approaches the porch
+          doorHinge.rotation.y = 1.72 * smoothstep(0.09, 0.16, pS);
+
+          // Print hover raycasting (only when inside Projects room & pointer moved)
+          const inWork = pS >= secRanges[1].start && pS < secRanges[1].end;
+          if (!inWork) hitIdx = -1;
+          else if (mouse.dirty) {
+            mouse.dirty = false;
+            raycaster.setFromCamera(mouse.ndc, camera);
+            const hits = raycaster.intersectObjects(prints.map(p => p.mesh), false);
+            hitIdx = hits.length ? hits[0].object.userData.printIndex : -1;
+          }
+          glCanvas.style.cursor = hitIdx >= 0 ? 'pointer' : 'default';
+          const liftEase = Math.min(1, dt * 9);
+          prints.forEach((p, idx) => {
+            const hot = inWork && (idx === hitIdx || idx === rowHover);
+            workRows[idx].classList.toggle('hot', hot);
+            p.target = hot ? 0.55 : 0;
+            p.lift += (p.target - p.lift) * liftEase;
+            p.group.position.y = p.basePos.y + p.lift * 0.22;
+            p.group.position.x = p.basePos.x + p.lift * 0.08;
+            p.group.rotation.z = p.lift * 0.42;
+            p.group.rotation.y = p.baseRot * (1 - p.lift * 0.6);
+          });
+
+          if (firstFrame) {
+            renderer.shadowMap.needsUpdate = true;
+            glCanvas.classList.add('ready');
+            firstFrame = false;
+          }
+          composer.render();
+        }
+
+        // 3D Markers projection
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const mob = vw <= 900;
+        markerDefs.forEach(m => {
+          const r = secRanges[m.sec];
+          const inRange = !pastWalk && pS > r.start + 0.01 && pS < r.end - 0.012;
+          if (!inRange) { m.el.classList.remove('on'); return; }
+          tmpProj.copy(m.pos).project(camera);
+          const sx = (tmpProj.x * 0.5 + 0.5) * vw;
+          const sy = (-tmpProj.y * 0.5 + 0.5) * vh;
+          const ok = tmpProj.z < 1 && (mob
+            ? (sx > 20 && sx < vw - 20 && sy > 80 && sy < vh * 0.42)
+            : (sx > vw * 0.38 && sx < vw - 240 && sy > 84 && sy < vh - 105));
+          m.el.classList.toggle('on', ok);
+          if (ok) m.el.style.transform = `translate(${sx - 13}px, ${sy - 13}px)`;
+        });
+      };
+      } catch (err) {
+        console.error('3D walkthrough error:', err);
+        document.getElementById('gl-fallback').classList.add('show');
+      }
+    }
+
+    initThree();
+  </script>
+</body>
+</html>
