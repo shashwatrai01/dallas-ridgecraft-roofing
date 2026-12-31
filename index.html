@@ -21,14 +21,14 @@
   </script>
   <style>
     :root {
-      --charcoal: #0b0f16;
-      --slate: #131924;
-      --slate-2: #1c2433;
-      --ivory: #f8f3eb;
+      --charcoal: #0c1017;
+      --slate: #131822;
+      --slate-2: #1a2130;
+      --ivory: #f6f1e8;
       --soft-white: #ffffff;
-      --muted: rgba(248, 243, 235, 0.8);
-      --muted-2: rgba(248, 243, 235, 0.62);
-      --line: rgba(248, 243, 235, 0.16);
+      --muted: rgba(246, 241, 232, 0.78);
+      --muted-2: rgba(246, 241, 232, 0.56);
+      --line: rgba(246, 241, 232, 0.14);
       --acc: #d99b5e;       /* rich warm champagne copper */
       --acc-light: #f0c492;
       --acc-ink: #14110d;
@@ -740,11 +740,11 @@
       pointer-events: none;
     }
 
-    /* ── Editorial Full Website Sections (Warm Limestone + Midnight Charcoal Rhythm) ── */
+    /* ── Editorial Full Website Sections (ONE Unified Deep Charcoal Theme) ── */
     #details {
       position: relative;
       z-index: 25;
-      background: #0e1116;
+      background: var(--charcoal);
       border-top: 1px solid var(--line);
       padding-top: 0;
     }
@@ -753,44 +753,34 @@
       margin: 0 auto;
     }
     .band {
-      padding: 108px 0;
+      padding: 100px 0;
       border-top: 1px solid var(--line);
+      background: var(--charcoal);
     }
-    .band.alt { background: #121824; }
-    .band.light {
-      background: #f8f4ed;
-      color: #171512;
-      border-top: 0;
+    .band.alt { background: var(--charcoal); }
+    .band-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
     }
-    .band.light .mono { color: #a1622d; }
-    .band.light .band-head h2 { color: #171512; }
-    .band.light .band-head h2 em { color: #a1622d; }
-    .band.light .band-head p { color: rgba(23, 21, 18, 0.78); }
     .band-head h2 {
       font-size: clamp(34px, 3.8vw, 52px);
       line-height: 1.08;
       letter-spacing: -0.026em;
       font-weight: 700;
       margin: 10px 0 0;
+      color: var(--soft-white);
     }
-    .trust-cell b {
-      display: block;
-      margin-top: 8px;
-      font-family: var(--sans);
-      font-style: normal;
-      font-size: 19px;
-      font-weight: 700;
-      color: #171512;
-      letter-spacing: -0.015em;
-    }
-    .svc-body h3 {
+    .band-head h2 em { color: var(--acc-light); }
+    .band-head p {
       margin: 0;
-      font-family: var(--sans);
-      font-style: normal;
-      font-size: 22px;
-      font-weight: 700;
-      color: #171512;
-      letter-spacing: -0.02em;
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
     }
     .project-meta-card h3 {
       margin: 10px 0 8px;
@@ -800,24 +790,7 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.12;
-    }
-    .pillar h3 {
-      margin: 6px 0 8px;
-      font-family: var(--sans);
-      font-style: normal;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: #171512;
-    }
-    .step-card h3 {
-      margin: 8px 0 8px;
-      font-family: var(--sans);
-      font-style: normal;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: #171512;
+      color: var(--soft-white);
     }
     .testi-quote {
       font-family: var(--sans);
@@ -837,6 +810,7 @@
       font-style: normal;
       font-weight: 700;
       letter-spacing: -0.015em;
+      color: var(--soft-white);
     }
     #mobile-menu a {
       text-decoration: none;
@@ -847,35 +821,6 @@
       border-bottom: 1px solid var(--line);
       color: var(--ivory);
     }
-    .band.light .notice-bar {
-      background: rgba(140, 92, 52, 0.08);
-      border-color: rgba(140, 92, 52, 0.3);
-      color: rgba(23, 21, 18, 0.76);
-    }
-    .band.light .notice-bar strong { color: #7a4d28; }
-    .band-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 32px;
-      margin-bottom: 56px;
-      flex-wrap: wrap;
-    }
-    .band-head h2 {
-      font-size: clamp(38px, 4.2vw, 62px);
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-      font-weight: 500;
-      margin: 12px 0 0;
-    }
-    .band-head h2 em { color: var(--acc-light); }
-    .band-head p {
-      margin: 0;
-      max-width: 440px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.6;
-    }
 
     /* Trust Ledger (open horizontal hairline rule — zero generic boxes) */
     .trust-strip {
@@ -883,44 +828,44 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 28px;
       padding: 36px 0 32px;
-      border-top: 1px solid rgba(23, 21, 18, 0.16);
-      border-bottom: 1px solid rgba(23, 21, 18, 0.16);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
       margin-bottom: 24px;
     }
     .trust-cell {
       background: transparent;
       padding: 0;
     }
-    .trust-cell .mono { color: #8c5c34; font-size: 10px; }
+    .trust-cell .mono { color: var(--acc-light); font-size: 11px; }
     .trust-cell b {
       display: block;
       margin-top: 10px;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 24px;
-      font-weight: 400;
-      color: #171512;
-      letter-spacing: -0.01em;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--soft-white);
+      letter-spacing: -0.015em;
     }
     .trust-cell span {
       display: block;
       margin-top: 6px;
-      font-size: 13px;
-      color: rgba(23, 21, 18, 0.64);
-      line-height: 1.48;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
     }
     .notice-bar {
       padding: 12px 16px;
       border-radius: 4px;
-      border: 1px dashed rgba(228,180,135,.38);
-      background: rgba(201,143,95,.07);
-      font-size: 12.5px;
+      border: 1px dashed rgba(240,196,146,.38);
+      background: rgba(217,155,94,.08);
+      font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
     }
-    .notice-bar strong { color: var(--acc-light); font-weight: 500; }
+    .notice-bar strong { color: var(--acc-light); font-weight: 600; }
 
-    /* Services Open Editorial Gallery (ZERO card boxes, ZERO numbers on photos) */
+    /* Services Open Editorial Gallery (clean photos, consistent charcoal theme) */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -940,8 +885,8 @@
     .svc-visual {
       position: relative;
       aspect-ratio: 16 / 10;
-      border-radius: 3px;
-      background: #1a1714;
+      border-radius: 4px;
+      background: var(--slate);
       overflow: hidden;
     }
     .svc-visual img {
@@ -955,25 +900,25 @@
     .svc-card:hover .svc-visual img { transform: scale(1.045); }
     .svc-body {
       padding: 20px 0 22px;
-      border-bottom: 1px solid rgba(23, 21, 18, 0.16);
+      border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       flex: 1;
       transition: border-color .3s ease;
     }
-    .svc-card:hover .svc-body { border-bottom-color: #8c5c34; }
+    .svc-card:hover .svc-body { border-bottom-color: var(--acc-light); }
     .svc-body h3 {
       margin: 0;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 29px;
-      font-weight: 400;
-      color: #171512;
-      letter-spacing: -0.015em;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--soft-white);
+      letter-spacing: -0.02em;
     }
     .svc-body p {
       margin: 10px 0 18px;
-      color: rgba(23, 21, 18, 0.72);
+      color: var(--muted);
       font-size: 14.5px;
       line-height: 1.58;
       flex: 1;
@@ -983,11 +928,12 @@
       background: transparent;
       border: 0;
       padding: 0 0 3px;
-      border-bottom: 1px solid rgba(140, 92, 52, 0.45);
-      color: #7c4f2b;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
+      border-bottom: 1px solid rgba(240, 196, 146, 0.48);
+      color: var(--acc-light);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
@@ -995,12 +941,7 @@
       gap: 8px;
       transition: color .2s ease, border-color .2s ease;
     }
-    .svc-link:hover { color: #171512; border-bottom-color: #171512; }
-    .band:not(.light) .svc-link {
-      color: var(--acc-light);
-      border-bottom-color: rgba(228, 180, 135, 0.42);
-    }
-    .band:not(.light) .svc-link:hover { color: var(--soft-white); border-bottom-color: var(--soft-white); }
+    .svc-link:hover { color: var(--soft-white); border-bottom-color: var(--soft-white); }
 
     /* Projects & Before/After Slider (Clean architectural underline tabs) */
     .projects-tabs, .mat-tabs {
@@ -1171,25 +1112,19 @@
       padding: 22px 0 0;
       border-radius: 0;
       border: 0;
-      border-top: 1px solid rgba(23, 21, 18, 0.22);
+      border-top: 1px solid var(--line);
       background: transparent;
     }
-    .pillar i {
-      font-family: var(--mono);
-      font-style: normal;
-      font-size: 10px;
-      color: #8c5c34;
-      letter-spacing: 0.14em;
-    }
     .pillar h3 {
-      margin: 10px 0 8px;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 26px;
-      font-weight: 400;
-      color: #171512;
+      margin: 6px 0 8px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--soft-white);
     }
-    .pillar p { margin: 0; font-size: 14.5px; line-height: 1.6; color: rgba(23, 21, 18, 0.72); }
+    .pillar p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
 
     .process-grid {
       display: grid;
@@ -1209,19 +1144,19 @@
       display: block;
       width: 100%;
       height: 1px;
-      background: #8c5c34;
+      background: var(--acc);
       margin-bottom: 18px;
     }
-    .step-card .mono { color: #8c5c34; font-size: 10px; }
     .step-card h3 {
-      margin: 10px 0 8px;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 25px;
-      font-weight: 400;
-      color: #171512;
+      margin: 8px 0 8px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--soft-white);
     }
-    .step-card p { margin: 0; font-size: 14.5px; line-height: 1.58; color: rgba(23, 21, 18, 0.72); }
+    .step-card p { margin: 0; font-size: 14.5px; line-height: 1.58; color: var(--muted); }
 
     /* Roofing Materials Guide */
     .mat-tabs {
@@ -1515,7 +1450,7 @@
 
     /* Footer */
     footer.site-footer {
-      background: #0a0d11;
+      background: var(--charcoal);
       border-top: 1px solid var(--line);
       padding: 64px 0 36px;
       position: relative;
@@ -1818,8 +1753,8 @@
   <!-- ═══════════════════════════════════════════════ -->
   <main id="details">
 
-    <!-- TRUST SECTION (Warm Limestone Editorial Band — editable demo labels) -->
-    <section class="band light" style="padding:56px 0 28px" id="trust">
+    <!-- TRUST SECTION -->
+    <section class="band" style="padding:56px 0 28px;border-top:0" id="trust">
       <div class="container">
         <div class="trust-strip reveal">
           <div class="trust-cell">
@@ -1854,12 +1789,12 @@
       </div>
     </section>
 
-    <!-- ROOFING SERVICES (Open Editorial Gallery on Warm Limestone) -->
-    <section class="band light" style="padding-top:64px" id="services">
+    <!-- ROOFING SERVICES -->
+    <section class="band" style="padding-top:64px;border-top:0" id="services">
       <div class="container">
         <div class="band-head reveal">
           <div>
-            <div class="mono">Roofing Services</div>
+            <div class="mono" style="color:var(--acc-light)">Roofing Services</div>
             <h2>Precision work for every <em>roofline.</em></h2>
           </div>
           <p>Engineered for North Texas heat, wind, and hail — combining structural integrity with refined architectural presentation.</p>
@@ -1898,8 +1833,8 @@
       </div>
     </section>
 
-    <!-- WHY CHOOSE US & 4-STEP PROCESS (Warm Limestone Editorial Band) -->
-    <section class="band light" id="why-us">
+    <!-- WHY CHOOSE US & 4-STEP PROCESS -->
+    <section class="band" id="why-us">
       <div class="container">
         <div class="band-head reveal">
           <div>
