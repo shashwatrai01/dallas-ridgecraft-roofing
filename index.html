@@ -1413,6 +1413,39 @@
       color: #ffd3ce;
     }
 
+    /* Live Embedded Interactive Map (bottom section) */
+    .live-map-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--slate);
+      height: 440px;
+    }
+    .live-map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: grayscale(0.75) invert(0.92) contrast(0.94) hue-rotate(180deg);
+    }
+    .live-map-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .live-map-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 900px) {
+      .live-map-frame { height: 340px; }
+    }
+
     /* Footer */
     footer.site-footer {
       background: var(--charcoal);
@@ -1990,6 +2023,32 @@
               <strong>Demo Mode:</strong> No backend submission service is connected. Submitting validates your fields and displays a simulated confirmation only. Arrange professional legal/security review before connecting real lead capture.
             </p>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LIVE MAP (DFW Service Area) -->
+    <section class="band" id="live-map" style="padding-top:72px;padding-bottom:84px">
+      <div class="container">
+        <div class="band-head reveal" style="margin-bottom:28px">
+          <div>
+            <div class="mono" style="color:var(--acc-light)">Interactive Map · Dallas–Fort Worth</div>
+            <h2>Find our <em>service area.</em></h2>
+          </div>
+          <p>Select any North Texas city to focus the live map. Pin is illustrative for this demo — replace with a verified office address before launch.</p>
+        </div>
+        <div class="live-map-bar reveal">
+          <div class="live-map-pills" id="live-map-pills" role="group" aria-label="Focus map on DFW city"></div>
+          <a class="svc-link" id="live-map-ext" href="https://www.google.com/maps/search/?api=1&query=Dallas,+TX" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a>
+        </div>
+        <div class="live-map-frame reveal">
+          <iframe
+            id="live-map-iframe"
+            title="Interactive map of Dallas–Fort Worth service area"
+            src="https://maps.google.com/maps?q=Dallas,+TX&t=&z=10&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -2743,14 +2802,26 @@
     document.getElementById('testi-next').addEventListener('click', () => renderTestimonial(testiIdx + 1));
     renderTestimonial(0);
 
-    // DFW Interactive Map + City Selector
+    // DFW Interactive Map + City Selector (syncs schematic map & bottom live map)
     const dfwNodesG = document.getElementById('dfw-nodes');
     const cityPillsEl = document.getElementById('city-pills');
     const cityDetailEl = document.getElementById('city-detail');
+    const liveMapPillsEl = document.getElementById('live-map-pills');
+    const liveMapIframe = document.getElementById('live-map-iframe');
+    const liveMapExt = document.getElementById('live-map-ext');
     function selectCity(idx) {
       const c = SITE_CONFIG.cities[idx];
       [...cityPillsEl.children].forEach((b, i) => b.classList.toggle('on', i === idx));
       [...dfwNodesG.children].forEach((g, i) => g.classList.toggle('on', i === idx));
+      if (liveMapPillsEl) {
+        [...liveMapPillsEl.children].forEach((b, i) => b.classList.toggle('on', i === idx));
+      }
+      if (liveMapIframe) {
+        const q = encodeURIComponent(`${c.name}, TX`);
+        const zoom = c.name === 'Dallas' ? 10 : 11;
+        liveMapIframe.src = `https://maps.google.com/maps?q=${q}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+        liveMapExt.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+      }
       cityDetailEl.innerHTML = `
         <div class="mono" style="color:var(--acc-light)">Active Coverage Area · North Texas</div>
         <h3>${c.name}, TX</h3>
@@ -2769,6 +2840,15 @@
       pill.textContent = c.name;
       pill.addEventListener('click', () => selectCity(i));
       cityPillsEl.appendChild(pill);
+
+      if (liveMapPillsEl) {
+        const mp = document.createElement('button');
+        mp.type = 'button';
+        mp.className = 'city-pill';
+        mp.textContent = c.name;
+        mp.addEventListener('click', () => selectCity(i));
+        liveMapPillsEl.appendChild(mp);
+      }
 
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('class', 'map-node');
